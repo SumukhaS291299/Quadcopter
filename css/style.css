@@ -381,3 +381,32 @@
     padding-right: 0;
     border-right: none;
 }
+
+/* FPV Interactive Table v2 — Premium Look */
+
+/* Tags inside matching cells */
+.fpv-tag {
+    background: rgba(255, 122, 24, 0.25);
+    color: #111;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* Dim all non-matching rows */
+.fpv-dim-row td {
+    opacity: 0.35 !important;
+}
+
+/* Active clicked cell glow */
+.fpv-active-cell {
+    box-shadow: inset 0 0 0 2px rgba(255, 122, 24, 0.75);
+    background: rgba(255, 122, 24, 0.10) !important;
+    border-radius: 4px;
+}
+
+/* Smooth transitions */
+.fpv-table td,
+.fpv-table tr {
+    transition: 0.25s ease;
+}
