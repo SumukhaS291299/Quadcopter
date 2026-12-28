@@ -3,18 +3,18 @@
 
 <head>
     <meta charset="utf-8">
-    <title>CarServ - Car Repair HTML Template</title>
+    <title>Flight Controllers Guide | Quadcopters</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="" name="keywords">
-    <meta content="" name="description">
+    <meta content="quadcopter, drone, FPV, Flight Controllers, KK2.1.5, APM 2.8, SpeedyBee F405 V4, BLS 60A" name="keywords">
+    <meta content="Complete beginner-to-builder guide to quadcopter flight controllers, featuring KK2.x, APM 2.8, and the SpeedyBee F405 V4 BLS 60A 30x30 Stack." name="description">
 
     <!-- Favicon -->
-    <link href="img\drone.svg" rel="icon">
+    <link href="img/drone.svg" rel="icon">
 
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Ubuntu:wght@400;500&display=swap" rel="stylesheet"> 
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Ubuntu:wght@400;500&display=swap" rel="stylesheet">
 
     <!-- Icon Font Stylesheet -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
@@ -22,14 +22,52 @@
 
     <!-- Libraries Stylesheet -->
     <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
 
     <!-- Customized Bootstrap Stylesheet -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Template Stylesheet -->
     <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        .fc-pill-nav .nav-link {
+            border: 1px solid #dee2e6;
+            color: #111;
+            background: #fff;
+            transition: all 0.2s ease;
+        }
+        .fc-pill-nav .nav-link.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+            box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.12);
+        }
+        .fc-spec-card {
+            border-left: 4px solid var(--primary);
+        }
+        .fc-badge-era {
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .fc-compare-table th,
+        .fc-compare-table td {
+            vertical-align: middle;
+        }
+        .fc-highlight-diff tr.is-diff {
+            background-color: rgba(216, 19, 36, 0.06);
+        }
+        .fc-step-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+    </style>
 </head>
 
 <body>
@@ -41,14 +79,10 @@
     </div>
     <!-- Spinner End -->
 
-
-    
-
-
     <!-- Navbar Start -->
     <nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
         <a href="index.html" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
-            <h2 class="m-0 text-primary"><img src="img/frame.png" alt="Drone Image" width="32" height="32">  Quadcopters</h2>
+            <h2 class="m-0 text-primary"><img src="img/frame.png" alt="Drone Image" width="32" height="32"> Quadcopters</h2>
         </a>
         <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
             <span class="navbar-toggler-icon"></span>
@@ -56,41 +90,34 @@
         <div class="collapse navbar-collapse" id="navbarCollapse">
             <div class="navbar-nav ms-auto p-4 p-lg-0">
                 <a href="index.html" class="nav-item nav-link">Home</a>
-                <a href="index.html" class="nav-item nav-link active">Flight controller</a>
-                <a href="service.html" class="nav-item nav-link">Services</a>
+                <a href="about.html" class="nav-item nav-link">About</a>
+                <a href="Choose_equipment.html" class="nav-item nav-link">Choose Equipment</a>
                 <div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                    <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Pages</a>
                     <div class="dropdown-menu fade-up m-0">
-                        <div class="dropdown-menu fade-up m-0">
-                            <a href="Frame.html" class="dropdown-item">Frame</a>
-                            <a href="Flight_Controllers.html" class="dropdown-item">Flight Controllers</a>
-                            <a href="Motor.html" class="dropdown-item">Motor</a>
-                            <a href="Speed_Controllers.html" class="dropdown-item">Speed Controllers</a>
-                            <a href="Battery.html" class="dropdown-item">Battery</a>
-                            <a href="Propeller.html" class="dropdown-item">Propeller</a>
-                            <a href="Quick_read.html" class="dropdown-item">Quick read</a>
-                            <a href="404.html" class="dropdown-item"></a>
-                        </div>
+                        <a href="Frame.html" class="dropdown-item">Frame</a>
+                        <a href="Flight_Controllers.html" class="dropdown-item active">Flight Controllers</a>
+                        <a href="Motor.html" class="dropdown-item">Motor</a>
+                        <a href="Speed_Controllers.html" class="dropdown-item">Speed Controllers</a>
+                        <a href="Battery.html" class="dropdown-item">Battery</a>
+                        <a href="Propeller.html" class="dropdown-item">Propeller</a>
+                        <a href="Quick_read.html" class="dropdown-item">Quick read</a>
                     </div>
                 </div>
-                <a href="contact.html" class="nav-item nav-link">Contact</a>
             </div>
-            <a href="" class="btn btn-primary py-4 px-lg-5 d-none d-lg-block">Get A Quote<i class="fa fa-arrow-right ms-3"></i></a>
         </div>
     </nav>
     <!-- Navbar End -->
 
-
     <!-- Page Header Start -->
-    <div class="container-fluid page-header mb-5 p-0" style="background-image: url(img/carousel-bg-1.jpg);">
+    <div class="container-fluid page-header mb-5 p-0" style="background-image: url(img/Drone.png);">
         <div class="container-fluid page-header-inner py-5">
             <div class="container text-center">
-                <h1 class="display-3 text-white mb-3 animated slideInDown">About Quadcopters</h1>
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Flight Controllers Guide</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb justify-content-center text-uppercase">
-                        <li class="breadcrumb-item"><a href="#">Home</a></li>
-                        <li class="breadcrumb-item"><a href="index.html#components">Pages</a></li>
-                        <li class="breadcrumb-item text-white active" aria-current="page">About</li>
+                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li class="breadcrumb-item text-white active" aria-current="page">Flight Controllers Guide</li>
                     </ol>
                 </nav>
             </div>
@@ -98,252 +125,679 @@
     </div>
     <!-- Page Header End -->
 
-
-    <!-- Service Start -->
+    <!-- Content Start -->
     <div class="container-xxl py-5">
         <div class="container">
-            <div class="row g-4">
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="d-flex py-5 px-4">
-                        <i class="fa fa-certificate fa-3x text-primary flex-shrink-0"></i>
-                        <div class="ps-4">
-                            <h5 class="mb-3">Quality Servicing</h5>
-                            <p>Diam dolor diam ipsum sit amet diam et eos erat ipsum</p>
-                            <a class="text-secondary border-bottom" href="">Read More</a>
-                        </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10 wow fadeInUp content-animate" data-wow-delay="0.1s">
+
+                    <!-- Intro + Quick Jump Bar -->
+                    <p class="lead">The flight controller (FC) is the onboard computer that stabilizes your quadcopter. It reads gyroscope and accelerometer data hundreds to thousands of times per second and adjusts each motor via the ESCs so the drone stays level or follows your stick inputs.</p>
+
+                    <div class="d-flex flex-wrap gap-2 my-4">
+                        <a href="#fc-basics" class="btn btn-sm btn-outline-primary"><i class="fa fa-microchip me-1"></i> Basics &amp; Verified Specs</a>
+                        <a href="#fc-deep-dive" class="btn btn-sm btn-outline-primary"><i class="fa fa-sliders-h me-1"></i> KK2.x vs APM 2.8 vs SpeedyBee V4</a>
+                        <a href="#fc-compare" class="btn btn-sm btn-outline-primary"><i class="fa fa-table me-1"></i> Comparison Matrix</a>
+                        <a href="#fc-recommender" class="btn btn-sm btn-outline-primary"><i class="fa fa-compass me-1"></i> Interactive Recommender</a>
+                        <a href="#parts-picker" class="btn btn-sm btn-outline-secondary"><i class="fa fa-tools me-1"></i> Quick Part Picker</a>
                     </div>
-                </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="d-flex bg-light py-5 px-4">
-                        <i class="fa fa-users-cog fa-3x text-primary flex-shrink-0"></i>
-                        <div class="ps-4">
-                            <h5 class="mb-3">Expert Workers</h5>
-                            <p>Diam dolor diam ipsum sit amet diam et eos erat ipsum</p>
-                            <a class="text-secondary border-bottom" href="">Read More</a>
+
+                    <!-- Basics & Verified Specs -->
+                    <section id="fc-basics" class="mb-5">
+                        <h2 class="mt-4 mb-3">What it is</h2>
+                        <p>A flight controller combines a microcontroller (MCU), an Inertial Measurement Unit (IMU: 3-axis gyroscope + 3-axis accelerometer), and power regulators (BECs) on a single PCB. It reads your radio receiver, calculates PID correction loops, and commands the <a href="Speed_Controllers.html">Electronic Speed Controllers</a>. Modern boards also integrate On-Screen Display (OSD) chips, barometers, Blackbox data logging, and dedicated ports for GPS, digital HD video (such as DJI O3/Vista), and LEDs.</p>
+
+                        <h2 class="mt-4 mb-3">Verified Mounting Patterns &amp; Class Specs</h2>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <div class="card h-100 border-0 shadow-sm bg-light fc-spec-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-2"><i class="fa fa-th-large text-primary me-2"></i>Standard Mounting Hole Patterns</h5>
+                                        <ul class="mb-0 small">
+                                            <li><strong>25.5 &times; 25.5 mm (diamond, M2):</strong> Tiny whoops (65–75 mm) and toothpicks using AIO boards.</li>
+                                            <li><strong>20 &times; 20 mm (M2 / M3):</strong> Compact 3–4 inch builds and lightweight 5 inch racing frames.</li>
+                                            <li><strong>30.5 &times; 30.5 mm (M3, 4 mm grommets):</strong> Industry standard for 5 inch freestyle/racing and 7 inch long-range stacks (e.g., SpeedyBee F405 V4).</li>
+                                            <li><strong>45 &times; 45 mm (M3):</strong> Legacy multirotor frames (F450/F550) used by KK2.x boards.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100 border-0 shadow-sm bg-light fc-spec-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-2"><i class="fa fa-bolt text-primary me-2"></i>Input Voltage &amp; BEC Rails</h5>
+                                        <ul class="mb-0 small">
+                                            <li><strong>Modern FPV Stacks (3S–6S):</strong> Take direct LiPo voltage (<code>11.1–25.2 V</code>) via the 4-in-1 ESC cable and step it down cleanly with onboard BECs: typically <code>5V @ 2–3A</code> (RX, GPS, buzzer, LEDs), <code>9V/10V @ 2–3A</code> (VTX / DJI Air Unit), <code>4.5V @ 1A</code> (USB-powered RX/GPS), and <code>3.3V @ 500mA</code>.</li>
+                                            <li><strong>Legacy Boards (KK2.x &amp; APM 2.8):</strong> <strong>Never</strong> connect a LiPo directly. They require a regulated <code>4.8–6.0 V</code> supply (ESC linear/switching BEC or dedicated <code>5.3V</code> Power Module).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="d-flex py-5 px-4">
-                        <i class="fa fa-tools fa-3x text-primary flex-shrink-0"></i>
-                        <div class="ps-4">
-                            <h5 class="mb-3">Modern Equipment</h5>
-                            <p>Diam dolor diam ipsum sit amet diam et eos erat ipsum</p>
-                            <a class="text-secondary border-bottom" href="">Read More</a>
+
+                        <ul class="mb-3">
+                            <li><strong>Micro whoops (<code>65–75 mm</code>):</strong> Integrated <code>1S–2S</code> All-in-One (AIO) FC + <code>5–12 A</code> ESC boards on <code>25.5 &times; 25.5 mm</code> mounting.</li>
+                            <li><strong>Small (<code>3–4 inch</code>):</strong> <code>3S–4S</code> capable <code>20 &times; 20 mm</code> stacks or <code>25.5 &times; 25.5 mm</code> AIOs paired with <code>25–45 A</code> ESCs.</li>
+                            <li><strong>Medium (<code>5 inch</code>):</strong> <code>3S–6S</code> capable <code>30.5 &times; 30.5 mm</code> stacks (STM32F405 / F722 / H743) paired with <code>45–60 A</code> 4-in-1 ESCs.</li>
+                            <li><strong>Large (<code>7 inch</code>):</strong> <code>6S</code> capable <code>30.5 &times; 30.5 mm</code> FC with 4–6 UARTs, I2C (<code>SDA/SCL</code>) for compass/GPS, and a built-in barometer for GPS Rescue or INAV/ArduPilot return-to-home.</li>
+                        </ul>
+                    </section>
+
+                    <!-- Interactive Deep-Dive Board Explorer -->
+                    <section id="fc-deep-dive" class="my-5">
+                        <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
+                            <div>
+                                <span class="badge bg-primary fc-badge-era mb-2">Interactive Deep Dive</span>
+                                <h2 class="mb-0">Three Iconic Flight Controllers Compared in Detail</h2>
+                            </div>
+                            <p class="text-muted small mb-0">Select a board below to inspect architecture, power, setup workflow, and real-world trade-offs.</p>
                         </div>
-                    </div>
+
+                        <ul class="nav nav-pills nav-fill gap-2 mb-4 fc-pill-nav" id="fcTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active py-3 fw-bold" id="tab-kk2" data-bs-toggle="pill" data-bs-target="#pane-kk2" type="button" role="tab">
+                                    <i class="fa fa-tv me-2"></i>KK2.x Board (KK2.1.5)
+                                    <div class="small fw-normal opacity-75">Legacy 8-Bit &bull; Built-in LCD</div>
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link py-3 fw-bold" id="tab-apm" data-bs-toggle="pill" data-bs-target="#pane-apm" type="button" role="tab">
+                                    <i class="fa fa-satellite me-2"></i>APM 2.8 Autopilot
+                                    <div class="small fw-normal opacity-75">Legacy 8-Bit &bull; Autonomous GPS</div>
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link py-3 fw-bold" id="tab-speedybee" data-bs-toggle="pill" data-bs-target="#pane-speedybee" type="button" role="tab">
+                                    <i class="fa fa-fighter-jet me-2"></i>SpeedyBee F405 V4 + BLS 60A
+                                    <div class="small fw-normal opacity-75">Modern 32-Bit &bull; 30&times;30 FPV Stack</div>
+                                </button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content" id="fcTabsContent">
+
+                            <!-- ================= KK2.x TAB ================= -->
+                            <div class="tab-pane fade show active" id="pane-kk2" role="tabpanel">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                                            <h3 class="mb-0">KK2.x Multi-Rotor LCD Control Board (KK2.0 / KK2.1 / KK2.1.5)</h3>
+                                            <span class="badge bg-secondary">Legacy / Educational</span>
+                                        </div>
+                                        <p>The <strong>KK2.x series</strong> (most commonly the <strong>KK2.1.5</strong>) is a classic, standalone 8-bit flight controller famous for its built-in monochrome LCD screen and four push-buttons (<code>S1–S4</code>). Because every setting—from frame layout to PI tuning and ESC calibration—is configured directly on the board, you do not need a computer or smartphone to get in the air.</p>
+
+                                        <div class="row g-4 my-2">
+                                            <div class="col-md-6">
+                                                <h5 class="text-primary"><i class="fa fa-microchip me-2"></i>Hardware &amp; Electrical Specs</h5>
+                                                <ul class="small mb-0">
+                                                    <li><strong>MCU:</strong> Atmel <code>ATmega644PA</code> 8-bit AVR RISC (<code>20 MHz</code>, <code>64 KB</code> Flash, <code>4 KB</code> SRAM, <code>2 KB</code> EEPROM).</li>
+                                                    <li><strong>IMU Sensor:</strong> InvenSense <code>MPU-6050</code> (3-axis gyro + 3-axis accelerometer; configurable &plusmn;250 to &plusmn;2000 &deg;/s and &plusmn;2g to &plusmn;16g).</li>
+                                                    <li><strong>Display &amp; Controls:</strong> Built-in <code>128 &times; 64</code> monochrome LCD with 4 tactile buttons (<code>S1–S4</code>).</li>
+                                                    <li><strong>Power Input:</strong> <code>4.8 V – 6.0 V</code> regulated DC only (supplied via Motor 1 ESC's 5V BEC or an external UBEC). Includes a separate 2-pin battery voltage monitor header for low-voltage piezo buzzer alarms (set in <code>1/10 V</code>, e.g., <code>102</code> = <code>10.2 V</code>).</li>
+                                                    <li><strong>I/O Signals:</strong> Standard <code>1520 &mu;s</code> PWM only. Receiver inputs (AIL, ELE, THR, RUD, AUX; supports CPPM/DSM2 on updated firmware) and 8 PWM outputs (<code>M1–M8</code>).</li>
+                                                    <li><strong>Firmware Flashing:</strong> No USB port—requires a 6-pin <code>USBasp</code> AVR ISP programmer (popular community firmware: Steveis 1.18S1 Pro).</li>
+                                                    <li><strong>Dimensions &amp; Weight:</strong> <code>50.5 &times; 50.5 &times; 12 mm</code> PCB, <code>45 &times; 45 mm</code> M3 mounting holes, <code>~21 g</code> (including piezo buzzer).</li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h5 class="text-primary"><i class="fa fa-list-ol me-2"></i>On-Board Setup Workflow (No PC Needed)</h5>
+                                                <ol class="small mb-3">
+                                                    <li><strong>Load Motor Layout:</strong> Pick your airframe (Quadcopter X/+, Tricopter, Hexacopter, Octocopter, Y6, etc.) and verify prop spin directions on the LCD.</li>
+                                                    <li><strong>Receiver Test:</strong> Verify Aileron, Elevator, Throttle, Rudder, and AUX channels read <code>0</code> centered and reach <code>&plusmn;90 to &plusmn;100</code> at full stick travel.</li>
+                                                    <li><strong>Accelerometer Calibration:</strong> Place the quad on a dead-level surface and run <em>ACC Calibration</em> so Auto-Level works accurately.</li>
+                                                    <li><strong>ESC Throttle Calibration:</strong> Hold <code>S1 + S4</code> while powering on (props OFF!) with throttle at 100%, wait for beeps, then drop throttle to 0%.</li>
+                                                    <li><strong>Arming &amp; Tuning:</strong> Arm with throttle at zero + full right yaw (disarm = full left yaw). Tune Roll/Pitch/Yaw <strong>PI</strong> gains directly on the field via LCD.</li>
+                                                </ol>
+                                                <div class="alert alert-warning py-2 px-3 small mb-0">
+                                                    <i class="fa fa-exclamation-triangle me-1"></i><strong>Critical Warning:</strong> Only Motor 1's ESC powers the KK2 board (and receiver). Remove the red (+5V) wire on ESCs 2–4 if using switching BECs, and <strong>never</strong> plug raw 3S/4S battery voltage into the servo rails.
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3 mt-2">
+                                            <div class="col-md-6">
+                                                <div class="p-3 bg-light rounded h-100">
+                                                    <h6 class="text-success"><i class="fa fa-check-circle me-1"></i>Strengths</h6>
+                                                    <ul class="small mb-0">
+                                                        <li>Zero laptop or software required for field setup and PI tuning.</li>
+                                                        <li>Supports 20+ airframes out of the box (including tricopters and flying wings).</li>
+                                                        <li>Excellent hands-on teaching tool for learning motor mixing, PWM, and basic PID/PI control.</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="p-3 bg-light rounded h-100">
+                                                    <h6 class="text-danger"><i class="fa fa-times-circle me-1"></i>Limitations</h6>
+                                                    <ul class="small mb-0">
+                                                        <li>No GPS, no barometer (no Altitude Hold or Return-to-Home), no OSD, and no Blackbox.</li>
+                                                        <li>Legacy analog PWM only—does not support DShot, ELRS/CRSF serial receivers natively, or RPM filtering.</li>
+                                                        <li>Bulky <code>45 &times; 45 mm</code> footprint won't fit modern 5 inch carbon FPV frames.</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ================= APM 2.8 TAB ================= -->
+                            <div class="tab-pane fade" id="pane-apm" role="tabpanel">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                                            <h3 class="mb-0">APM 2.8 (ArduPilot Mega 2.8) Autonomous Flight Controller</h3>
+                                            <span class="badge bg-info text-dark">Legacy Autonomous / College Projects</span>
+                                        </div>
+                                        <p>The <strong>APM 2.8</strong> is an open-source, Arduino-compatible autopilot designed around the ArduPilot ecosystem. Unlike simple stabilizers, it pairs a gyroscope/accelerometer with a high-precision barometer and compass (plus external GPS) to unlock autonomous flight modes like <strong>Loiter</strong>, <strong>Altitude Hold</strong>, <strong>Return to Launch (RTL)</strong>, and pre-programmed <strong>GPS Waypoint Missions</strong> via Mission Planner.</p>
+
+                                        <div class="row g-4 my-2">
+                                            <div class="col-md-6">
+                                                <h5 class="text-primary"><i class="fa fa-microchip me-2"></i>Hardware &amp; Sensor Suite</h5>
+                                                <ul class="small mb-0">
+                                                    <li><strong>MCU:</strong> Atmel <code>ATmega2560</code> 8-bit processor (<code>16 MHz</code>, <code>256 KB</code> Flash) + <code>ATmega32U-2</code> dedicated USB co-processor.</li>
+                                                    <li><strong>IMU Sensor:</strong> InvenSense <code>MPU-6000</code> (6-DoF gyro + accelerometer, famed for vibration tolerance).</li>
+                                                    <li><strong>Barometer:</strong> Measurement Specialties <code>MS5611-01BA03</code> for accurate barometric altitude hold.</li>
+                                                    <li><strong>Compass (Magnetometer):</strong> Built-in <code>HMC5883L</code> on I2C, with a physical <strong>jumper (JP1/Mag)</strong> you remove to switch to an external GPS-mast compass (strongly recommended to avoid motor/ESC magnetic interference).</li>
+                                                    <li><strong>Data Logging:</strong> Onboard <code>4 MB</code> DataFlash chip for post-flight telemetry/vibration logs.</li>
+                                                    <li><strong>Power Input:</strong> <code>4.5 V – 6.0 V</code> (ideally <code>5.3 V &plusmn; 0.1 V, 3 A</code> via a 6-pin Power Module that also monitors LiPo voltage &amp; current up to <code>90 A / 30 V</code>).</li>
+                                                    <li><strong>Connectivity &amp; Firmware:</strong> USB Mini-B port, PWM/PPM RC inputs (8 ch), 8 motor outputs, dedicated GPS, I2C, and 3DR Telemetry Radio ports. Runs <strong>ArduCopter 3.2.1</strong> (final version supported by 8-bit AVR memory).</li>
+                                                    <li><strong>Dimensions &amp; Weight:</strong> <code>~70 &times; 45 &times; 15 mm</code> (in protective plastic case); <code>~28–35 g</code> cased (up to <code>~80 g</code> with anti-vibration shock mount).</li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h5 class="text-primary"><i class="fa fa-route me-2"></i>Mission Planner Setup Workflow</h5>
+                                                <ol class="small mb-3">
+                                                    <li><strong>Vibration Isolation:</strong> Mount APM 2.8 on foam tape or a rubber-ball anti-vibration plate (the barometer also needs a small piece of open-cell foam over it to block prop wash and light).</li>
+                                                    <li><strong>Install Legacy Firmware:</strong> Connect via USB Mini-B to <strong>Mission Planner</strong> (Windows) and flash <code>ArduCopter v3.2.1</code> for Quad-X.</li>
+                                                    <li><strong>Mandatory Calibrations:</strong> Run Frame Type, Accelerometer (6-axis tilt calibration), Compass (rotate on all axes outdoors), Radio Calibration, and Flight Modes (e.g., Stabilize, AltHold, Loiter, RTL, Land).</li>
+                                                    <li><strong>Compass Jumper Check:</strong> If using an external uBlox NEO-6M/M8N GPS+Compass mast, <strong>remove the onboard compass jumper</strong> so the internal magnetometer is disabled.</li>
+                                                    <li><strong>Pre-Arm Safety Checks:</strong> APM enforces HDOP GPS lock, compass health, and battery failsafe checks before letting you arm.</li>
+                                                </ol>
+                                                <div class="alert alert-info py-2 px-3 small mb-0">
+                                                    <i class="fa fa-info-circle me-1"></i><strong>Modern Upgrade Note:</strong> Because 8-bit AVR development ended at ArduCopter 3.2.1, new autonomous builds typically choose a 32-bit <strong>Pixhawk (Cube / 2.4.8 / 6C)</strong> or an ArduPilot-capable STM32H7/F405 board. APM 2.8 remains popular on budget F450 academic builds.
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3 mt-2">
+                                            <div class="col-md-6">
+                                                <div class="p-3 bg-light rounded h-100">
+                                                    <h6 class="text-success"><i class="fa fa-check-circle me-1"></i>Strengths</h6>
+                                                    <ul class="small mb-0">
+                                                        <li>Full autonomous capabilities: GPS Waypoints, Loiter, AltHold, RTL, and Ground Control Station telemetry.</li>
+                                                        <li>Massive archive of tutorials for F450/F550 frames and university robotics projects.</li>
+                                                        <li>Includes 4 MB DataFlash logging and native Power Module voltage/current sensing.</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="p-3 bg-light rounded h-100">
+                                                    <h6 class="text-danger"><i class="fa fa-times-circle me-1"></i>Limitations</h6>
+                                                    <ul class="small mb-0">
+                                                        <li>Discontinued 8-bit architecture—frozen at ArduCopter 3.2.1 (no modern EKF3, no DShot, no modern ELRS/CRSF without converters).</li>
+                                                        <li>Large, heavy enclosure unsuitable for agile 5 inch FPV freestyle or racing.</li>
+                                                        <li>Sensitive to power brownouts if powered from a noisy ESC BEC instead of a clean Power Module.</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ================= SPEEDYBEE F405 V4 TAB ================= -->
+                            <div class="tab-pane fade" id="pane-speedybee" role="tabpanel">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                                            <h3 class="mb-0">SpeedyBee F405 V4 BLS 60A 30&times;30 FC &amp; ESC Stack</h3>
+                                            <span class="badge bg-success">Modern Standard &bull; Best Value FPV Stack</span>
+                                        </div>
+                                        <p>The <strong>SpeedyBee F405 V4 BLS 60A Stack</strong> is a modern, 32-bit all-in-one stack pairing the <strong>F405 V4 Flight Controller</strong> with the <strong>BLS 60A 4-in-1 ESC</strong>. Built for 5 inch freestyle, racing, and 7 inch long-range builds on <code>3S–6S</code> LiPo, it stands out for its built-in <strong>Bluetooth wireless configuration</strong> (via the SpeedyBee App), <strong>MicroSD Blackbox</strong>, <strong>4-level onboard LiPo checker</strong>, plug-and-play <strong>DJI Air Unit</strong> port, and clean dual 3A BEC power rails.</p>
+
+                                        <div class="row g-4 my-2">
+                                            <div class="col-md-6">
+                                                <h5 class="text-primary"><i class="fa fa-microchip me-2"></i>Part 1: SpeedyBee F405 V4 Flight Controller</h5>
+                                                <ul class="small mb-0">
+                                                    <li><strong>MCU &amp; Target:</strong> 32-bit <code>STM32F405</code> (Betaflight default, INAV &amp; ArduPilot supported; target <code>SPEEDYBEEF405V4</code>).</li>
+                                                    <li><strong>Gyro (IMU):</strong> <code>ICM42688P</code> powered by a dedicated MaxLinear LDO regulator + <code>100 &mu;F</code> tantalum filtering capacitor for ultra-clean gyro signal.</li>
+                                                    <li><strong>Barometer &amp; OSD:</strong> Built-in barometer for altitude hold / GPS Rescue; <code>AT7456E</code> analog OSD chip + 6-pin plug-and-play DJI Air Unit connector (compatible with DJI O3, RunCam Link, Caddx Vista, DJI V1).</li>
+                                                    <li><strong>Wireless Tuning:</strong> Built-in <strong>BLE Bluetooth</strong> on <code>UART4</code> (MSP <code>115200</code> baud) for cable-free Betaflight &amp; ESC tuning from your phone.</li>
+                                                    <li><strong>Blackbox Storage:</strong> MicroSD card slot supporting SDSC/SDHC cards (&lt;<code>32 GB</code>, FAT32; up to <code>4 GB</code> recognized in Betaflight/INAV—good for 1000+ flights).</li>
+                                                    <li><strong>UARTs &amp; Peripherals:</strong> <code>6 UARTs</code> total (UART1, 2, 3, 6 free for RX, VTX, GPS, Camera; UART4 = BLE; UART5 = ESC telemetry), <code>I2C</code> (SDA/SCL for compass), <code>8 motor outputs</code> (M1–M4 bottom, M5–M8 front for X8/octo), RSSI pad, 5V buzzer pads, and 4 corner LED strip connectors toggled via the BOOT button.</li>
+                                                    <li><strong>Power Rails (Upgraded Dual 3A):</strong>
+                                                        <code>5V @ 3A</code> (9 pads total), <code>9V @ 3A</code> (2 outputs for VTX/DJI), <code>4.5V @ 1A</code> (powers RX &amp; GPS over USB without a LiPo!), and <code>3.3V @ 500mA</code>.</li>
+                                                    <li><strong>USB &amp; Physical:</strong> USB Type-C, <code>30.5 &times; 30.5 mm</code> (<code>4 mm</code> hole), <code>41.6 &times; 39.4 &times; 7.8 mm</code>, <code>10.5 g</code>.</li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h5 class="text-primary"><i class="fa fa-bolt me-2"></i>Part 2: SpeedyBee BLS 60A 4-in-1 ESC</h5>
+                                                <ul class="small mb-3">
+                                                    <li><strong>Current Rating:</strong> <code>60 A &times; 4</code> continuous, <code>80 A</code> burst (10 seconds)—handles high-amp 6S freestyle and 7 inch cruising comfortably.</li>
+                                                    <li><strong>Power Input:</strong> <code>3S – 6S LiPo</code> (<code>11.1 – 25.2 V</code>), direct VBAT output to FC via 8-pin SH1.0 cable (25 mm &amp; 75 mm cables included) or direct solder pads.</li>
+                                                    <li><strong>Firmware &amp; Protocols:</strong> <code>BLHeli_S</code> (<code>J-H-40</code> / <code>J-H-50</code>) supporting <code>DShot300 / DShot600</code>. Easily flashable to <strong>Bluejay</strong> via <code>esc-configurator.com</code> for <strong>Bidirectional DShot &amp; RPM Filtering</strong>.</li>
+                                                    <li><strong>Protection &amp; Cooling:</strong> Integrated <strong>aluminum alloy heatsink</strong> over MOSFETs, onboard <strong>TVS protective diode</strong> against voltage spikes, and an included <code>35 V 1000 &mu;F Low ESR capacitor</code> (mandatory to solder on the XT60 battery pads!).</li>
+                                                    <li><strong>Current Sensor:</strong> Built-in (Betaflight setting: <code>Scale = 400</code>, <code>Offset = 0</code>).</li>
+                                                    <li><strong>Physical:</strong> <code>30.5 &times; 30.5 mm</code> (<code>4 mm</code> hole), <code>45.6 &times; 44 &times; 8 mm</code>, <code>23.5 g</code> (full stack height <code>18.3 mm</code>, total weight <code>~34 g</code>).</li>
+                                                </ul>
+
+                                                <div class="alert alert-success py-2 px-3 small mb-0">
+                                                    <i class="fa fa-check-circle me-1"></i><strong>Pro Build Tips:</strong>
+                                                    Always solder the included <code>35 V 1000 &mu;F</code> Low ESR capacitor right onto the ESC battery pads with short leads to prevent 6S voltage spikes. Use the <code>4.5 V</code> pad for your ELRS receiver and GPS so you can bind and test satellites on USB alone—no hot VTX, no LiPo needed!
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3 mt-2">
+                                            <div class="col-md-6">
+                                                <div class="p-3 bg-light rounded h-100">
+                                                    <h6 class="text-success"><i class="fa fa-check-circle me-1"></i>Strengths</h6>
+                                                    <ul class="small mb-0">
+                                                        <li>Wireless Betaflight &amp; ESC configuration via Bluetooth (SpeedyBee App)—no laptop needed at the field.</li>
+                                                        <li>Genuine <code>60 A</code> heatsinked ESC + TVS diode + 1000 &mu;F cap makes it extremely durable on 6S.</li>
+                                                        <li>Plug-and-play DJI O3/Vista connector, MicroSD Blackbox, barometer, and USB-powered 4.5V rail.</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="p-3 bg-light rounded h-100">
+                                                    <h6 class="text-danger"><i class="fa fa-times-circle me-1"></i>Trade-offs to Know</h6>
+                                                    <ul class="small mb-0">
+                                                        <li>ESC runs 8-bit BLHeli_S out of the box (flash free <strong>Bluejay</strong> firmware to unlock RPM filtering; no hardware ESC telemetry pin).</li>
+                                                        <li>MicroSD slot requires SDSC/SDHC cards (&lt;32 GB, FAT32)—modern SDXC cards will not work.</li>
+                                                        <li>Requires clean soldering for motors, XT60, capacitor, and receiver (use a smoke stopper on first plug-in!).</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- Interactive Comparison Matrix -->
+                    <section id="fc-compare" class="my-5">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                            <h2 class="mb-0">Side-by-Side Comparison Matrix</h2>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="toggle-diff" checked>
+                                <label class="form-check-label small fw-semibold" for="toggle-diff">Highlight key upgrade differences</label>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive shadow-sm rounded">
+                            <table class="table table-bordered table-hover bg-white mb-0 fc-compare-table fc-highlight-diff" id="fc-compare-table">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th style="width: 22%;">Specification</th>
+                                        <th style="width: 24%;">KK2.1.5 Board</th>
+                                        <th style="width: 25%;">APM 2.8 Autopilot</th>
+                                        <th style="width: 29%;">SpeedyBee F405 V4 + BLS 60A</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="small">
+                                    <tr class="is-diff">
+                                        <td><strong>Processor (MCU)</strong></td>
+                                        <td>ATmega644PA (8-bit, 20 MHz)</td>
+                                        <td>ATmega2560 (8-bit, 16 MHz)</td>
+                                        <td><strong>STM32F405 (32-bit, 168 MHz)</strong></td>
+                                    </tr>
+                                    <tr class="is-diff">
+                                        <td><strong>Gyro / IMU</strong></td>
+                                        <td>MPU-6050</td>
+                                        <td>MPU-6000</td>
+                                        <td><strong>ICM42688P</strong> (dedicated LDO + 100 &mu;F cap)</td>
+                                    </tr>
+                                    <tr class="is-diff">
+                                        <td><strong>Barometer &amp; Compass</strong></td>
+                                        <td>None</td>
+                                        <td>MS5611 Baro + HMC5883L Compass (internal/external)</td>
+                                        <td>Built-in Baro + I2C pads for external Compass</td>
+                                    </tr>
+                                    <tr class="is-diff">
+                                        <td><strong>Power Input</strong></td>
+                                        <td><code>4.8–6.0 V</code> regulated (via ESC BEC)</td>
+                                        <td><code>4.5–6.0 V</code> (via 5.3V Power Module)</td>
+                                        <td><strong><code>3S–6S</code> LiPo direct</strong> (dual 5V 3A &amp; 9V 3A BECs)</td>
+                                    </tr>
+                                    <tr class="is-diff">
+                                        <td><strong>ESC Protocol</strong></td>
+                                        <td>Analog PWM (1520 &mu;s)</td>
+                                        <td>Analog PWM</td>
+                                        <td><strong>DShot300 / DShot600</strong> (Bluejay RPM filter)</td>
+                                    </tr>
+                                    <tr class="is-diff">
+                                        <td><strong>Configuration UI</strong></td>
+                                        <td>Built-in LCD + 4 buttons (No PC)</td>
+                                        <td>USB Mini-B + Mission Planner (PC)</td>
+                                        <td><strong>USB-C + Wireless Bluetooth App</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Firmware</strong></td>
+                                        <td>KK2.1.5 / Steveis (USBasp)</td>
+                                        <td>ArduCopter 3.2.1 (legacy ceiling)</td>
+                                        <td>Betaflight, INAV, ArduPilot</td>
+                                    </tr>
+                                    <tr class="is-diff">
+                                        <td><strong>OSD &amp; Digital FPV</strong></td>
+                                        <td>None</td>
+                                        <td>External MinimOSD only</td>
+                                        <td><strong>AT7456E Analog OSD + 6-pin DJI O3/Vista plug</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Blackbox Logging</strong></td>
+                                        <td>None</td>
+                                        <td>4 MB DataFlash</td>
+                                        <td><strong>MicroSD slot (up to 4 GB usable)</strong></td>
+                                    </tr>
+                                    <tr class="is-diff">
+                                        <td><strong>Mounting &amp; Weight</strong></td>
+                                        <td><code>45 &times; 45 mm</code> &bull; ~21 g</td>
+                                        <td>~<code>70 &times; 45 mm</code> case &bull; ~35–80 g</td>
+                                        <td><strong><code>30.5 &times; 30.5 mm</code> &bull; 10.5 g FC / 34 g full stack</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Best For</strong></td>
+                                        <td>PC-free learning, F450 basics</td>
+                                        <td>Budget GPS waypoints, college labs</td>
+                                        <td><strong>5&ndash;7 inch FPV freestyle, racing, long-range</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Interactive Flight Controller Recommender -->
+                    <section id="fc-recommender" class="card border-0 shadow-sm my-5 p-4 bg-light">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                            <div>
+                                <span class="badge bg-primary fc-badge-era mb-1">Interactive Tool</span>
+                                <h2 class="h4 mb-0">Which Flight Controller Should You Pick?</h2>
+                            </div>
+                            <button type="button" id="fc-rec-reset" class="btn btn-sm btn-outline-secondary">Reset choices</button>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label for="rec-goal" class="form-label fw-semibold small">1. Primary Goal</label>
+                                <select id="rec-goal" class="form-select">
+                                    <option value="fpv" selected>Modern FPV Freestyle / Racing / Long Range</option>
+                                    <option value="auto">Autonomous GPS Missions / College Project</option>
+                                    <option value="learn">PC-Free Basic Multirotor Learning (F450)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="rec-frame" class="form-label fw-semibold small">2. Frame Size &amp; Mount</label>
+                                <select id="rec-frame" class="form-select">
+                                    <option value="30x30" selected>5–7 inch Carbon Frame (30.5 &times; 30.5 mm)</option>
+                                    <option value="f450">F450 / F550 Legacy Frame (45 &times; 45 mm)</option>
+                                    <option value="micro">Micro / Whoop (25.5 &times; 25.5 mm / 20 &times; 20 mm)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="rec-battery" class="form-label fw-semibold small">3. Battery Pack</label>
+                                <select id="rec-battery" class="form-select">
+                                    <option value="6s" selected>4S – 6S LiPo</option>
+                                    <option value="3s">3S LiPo</option>
+                                    <option value="1s2s">1S – 2S LiPo</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="fc-rec-result" class="bg-white rounded p-3 border"></div>
+                    </section>
+
+                    <!-- How to choose & Common Mistakes -->
+                    <h2 class="mt-4 mb-3">How to choose</h2>
+                    <p>First match the FC mounting holes to your <a href="Frame.html">Frame guide</a> (<code>30.5 &times; 30.5 mm</code> for most 5–7 inch builds) and confirm its voltage rating matches your <a href="Battery.html">Battery guide</a> cell count. Check that you have enough spare UARTs for your radio receiver, VTX, and optional GPS. For any modern FPV build, choose a 32-bit stack like the <strong>SpeedyBee F405 V4 BLS 60A</strong>; only reach for a <strong>KK2.x</strong> or <strong>APM 2.8</strong> if you already own one or have a specific classroom requirement.</p>
+
+                    <h2 class="mt-4 mb-3">Common mistakes</h2>
+                    <ul class="mb-3">
+                        <li>Connecting raw LiPo voltage (<code>3S–6S</code>) to a legacy <code>5 V</code>-only board like the KK2.x or APM 2.8—this destroys the MCU instantly.</li>
+                        <li>Skipping the included <code>35 V 1000 &mu;F Low ESR</code> capacitor on a 6S stack like the SpeedyBee BLS 60A, risking voltage-spike burnouts on plug-in.</li>
+                        <li>Leaving the onboard compass jumper installed on an APM 2.8 while also connecting an external GPS/compass module, causing toilet-bowling in Loiter mode.</li>
+                        <li>Formatting a 64 GB+ SDXC card for Betaflight Blackbox instead of using a FAT32 SDSC/SDHC card under <code>32 GB</code>.</li>
+                        <li>Powering up a freshly soldered stack without a <strong>smoke stopper</strong> or checking pads with a multimeter in continuity mode.</li>
+                    </ul>
+
+                    <p><img src="img/flight_controller.png" alt="Flight controller overview" class="img-fluid rounded my-3"></p>
+                    <!-- TODO image: flight_controller.png -->
+
+                    <!-- Quick Part Picker (Consistent across site) -->
+                    <section id="parts-picker" class="card shadow-sm my-5 p-4 border-0 bg-light">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                            <h2 class="h4 mb-0">Quick Part Picker</h2>
+                            <button type="button" id="picker-copy" class="btn btn-sm btn-outline-primary">Copy build summary</button>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="picker-size" class="form-label fw-semibold">Frame size</label>
+                                <select id="picker-size" class="form-select">
+                                    <option value="micro">Micro (65 mm – 2.5 inch)</option>
+                                    <option value="small">Small (3 – 4 inch)</option>
+                                    <option value="medium" selected>Medium (5 inch)</option>
+                                    <option value="large">Large (7 inch)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="picker-purpose" class="form-label fw-semibold">Purpose</label>
+                                <select id="picker-purpose" class="form-select">
+                                    <option value="freestyle" selected>Freestyle</option>
+                                    <option value="cinematic">Cinematic</option>
+                                    <option value="long">Long range</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="picker-output" class="bg-white rounded p-3 border"></div>
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            <a href="Frame.html" class="btn btn-sm btn-outline-secondary">Frame</a>
+                            <a href="Motor.html" class="btn btn-sm btn-outline-secondary">Motor</a>
+                            <a href="Propeller.html" class="btn btn-sm btn-outline-secondary">Propeller</a>
+                            <a href="Battery.html" class="btn btn-sm btn-outline-secondary">Battery</a>
+                            <a href="Flight_Controllers.html" class="btn btn-sm btn-outline-secondary">FC</a>
+                            <a href="Speed_Controllers.html" class="btn btn-sm btn-outline-secondary">ESC</a>
+                        </div>
+                    </section>
+
+                    <script>
+                    (function () {
+                        // 1. Comparison Table Highlight Toggle
+                        const diffToggle = document.getElementById("toggle-diff");
+                        const compareTable = document.getElementById("fc-compare-table");
+                        if (diffToggle && compareTable) {
+                            diffToggle.addEventListener("change", function () {
+                                compareTable.classList.toggle("fc-highlight-diff", diffToggle.checked);
+                            });
+                        }
+
+                        // 2. Interactive Flight Controller Recommender
+                        const goalEl = document.getElementById("rec-goal");
+                        const frameEl = document.getElementById("rec-frame");
+                        const battEl = document.getElementById("rec-battery");
+                        const recOut = document.getElementById("fc-rec-result");
+                        const recReset = document.getElementById("fc-rec-reset");
+
+                        function renderRecommendation() {
+                            if (!goalEl || !frameEl || !battEl || !recOut) return;
+                            const goal = goalEl.value;
+                            const frame = frameEl.value;
+                            const batt = battEl.value;
+
+                            let title = "";
+                            let badge = "";
+                            let summary = "";
+                            let checklist = [];
+
+                            if (frame === "micro" || batt === "1s2s") {
+                                title = "Integrated 25.5 × 25.5 mm or 20 × 20 mm AIO FC/ESC";
+                                badge = "Micro / Small Class";
+                                summary = "None of the full-size boards (KK2.x, APM 2.8, or a 30×30 SpeedyBee stack) will fit a micro frame or run on 1S–2S. Choose a lightweight 1S–2S AIO board (for 65–75 mm whoops) or a 20×20 mm stack (for 3–4 inch).";
+                                checklist = [
+                                    "Confirm 25.5 × 25.5 mm (M2) or 20 × 20 mm mounting clearance.",
+                                    "Match ESC amp rating (5–12 A for whoops, 25–45 A for 3–4 inch).",
+                                    "Look for built-in ELRS SPI/UART receiver to save weight."
+                                ];
+                            } else if (goal === "learn" && frame === "f450") {
+                                title = "KK2.1.5 LCD Flight Controller (or upgrade to SpeedyBee F405 V4)";
+                                badge = "PC-Free Learning";
+                                summary = "If you want to learn basic multirotor stabilization on an F450 frame without touching PC software, the KK2.1.5's onboard LCD and 45 × 45 mm mounting fit right in. Just note it lacks GPS, OSD, and modern digital protocols.";
+                                checklist = [
+                                    "Power via 5V ESC BEC on Motor 1 only (4.8–6.0 V max—never direct LiPo).",
+                                    "Select Quadcopter X layout and run ACC Calibration on a flat surface.",
+                                    "Calibrate all 4 ESCs via S1 + S4 with propellers REMOVED."
+                                ];
+                            } else if (goal === "auto" && frame === "f450") {
+                                title = "APM 2.8 (Budget Legacy) or 32-bit ArduPilot Stack (SpeedyBee F405 V4 / Pixhawk)";
+                                badge = "Autonomous GPS";
+                                summary = "For F450 academic projects requiring Mission Planner, Loiter, and Waypoints, APM 2.8 works on ArduCopter 3.2.1. If buying new, a 32-bit board (like SpeedyBee F405 V4 running ArduPilot/INAV or a Pixhawk) gives modern firmware and cleaner wiring.";
+                                checklist = [
+                                    "Use a dedicated 5.3V Power Module—avoid powering APM 2.8 from an ESC BEC.",
+                                    "Remove the onboard compass jumper when using an external GPS+Compass mast.",
+                                    "Mount on an anti-vibration plate and place open-cell foam over the MS5611 barometer."
+                                ];
+                            } else {
+                                title = "SpeedyBee F405 V4 BLS 60A 30×30 Stack";
+                                badge = "Recommended Modern Standard";
+                                summary = "The clear winner for 5–7 inch 3S–6S builds. You get a 32-bit STM32F405 MCU, ICM42688P gyro, built-in barometer, wireless Bluetooth tuning, MicroSD Blackbox, DJI O3/Vista plug, and a heatsinked 60A 4-in-1 ESC.";
+                                checklist = [
+                                    "Solder the included 35 V 1000 µF Low ESR capacitor onto the ESC XT60 pads.",
+                                    "Wire your receiver and GPS to the 4.5V pad so they power on via USB-C.",
+                                    "Flash Bluejay to the BLS 60A ESC via esc-configurator.com for RPM filtering.",
+                                    "Set Current Sensor Scale = 400 and Offset = 0 in Betaflight."
+                                ];
+                            }
+
+                            recOut.innerHTML =
+                                "<div class=\"d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2\">" +
+                                "<h5 class=\"mb-0 text-primary\">" + title + "</h5>" +
+                                "<span class=\"badge bg-dark\">" + badge + "</span>" +
+                                "</div>" +
+                                "<p class=\"small mb-2\">" + summary + "</p>" +
+                                "<div class=\"small fw-semibold mb-1\">Build Checklist:</div>" +
+                                "<ul class=\"small mb-0\">" + checklist.map(function (c) { return "<li>" + c + "</li>"; }).join("") + "</ul>";
+                        }
+
+                        if (goalEl && frameEl && battEl) {
+                            goalEl.addEventListener("change", renderRecommendation);
+                            frameEl.addEventListener("change", renderRecommendation);
+                            battEl.addEventListener("change", renderRecommendation);
+                            if (recReset) {
+                                recReset.addEventListener("click", function () {
+                                    goalEl.value = "fpv";
+                                    frameEl.value = "30x30";
+                                    battEl.value = "6s";
+                                    renderRecommendation();
+                                });
+                            }
+                            renderRecommendation();
+                        }
+
+                        // 3. Quick Part Picker
+                        const DATA = {
+                            micro: {
+                                label: "Micro (65 mm – 2.5 inch)",
+                                props: "31 mm – 2.5 inch",
+                                motors: "0603 – 1404",
+                                kv: "5,000 – 25,000 KV",
+                                cells: "1S – 3S",
+                                fc: "25.5 × 25.5 mm 1S–2S AIO (5–12 A ESC)",
+                                note: "65 mm whoop: 31 mm props, 1S, 19,000–25,000 KV; 75 mm whoop: 40 mm props, 1S–2S, 8,000–12,000 KV; 2.5 inch toothpick: 2S–3S, 5,000–8,000 KV."
+                            },
+                            small: {
+                                label: "Small (3 – 4 inch)",
+                                props: "3 – 4 inch",
+                                motors: "1404 – 2204",
+                                kv: "2,400 – 5,000 KV",
+                                cells: "3S – 4S",
+                                fc: "20 × 20 mm or 25.5 × 25.5 mm F4/F7 + 25–45 A ESC",
+                                note: "3 inch cinewhoop/micro: 3S–4S, 3,500–5,000 KV, 140–300 g typical. 4 inch cruiser: 4S (or light 6S), 2,400–3,000 KV."
+                            },
+                            medium: {
+                                label: "Medium (5 inch)",
+                                props: "5 inch",
+                                motors: "2207 – 2306.5",
+                                kv: "1,700 – 1,950 KV (6S) / 2,400 – 2,750 KV (4S)",
+                                cells: "4S – 6S",
+                                fc: "30.5 × 30.5 mm Stack (e.g., SpeedyBee F405 V4 + BLS 60A)",
+                                note: "6S is standard for 5 inch freestyle and racing; 4S is legacy."
+                            },
+                            large: {
+                                label: "Large (7 inch)",
+                                props: "7 inch",
+                                motors: "2507 – 2810",
+                                kv: "1,300 – 1,600 KV",
+                                cells: "6S",
+                                fc: "30.5 × 30.5 mm Stack w/ Baro & I2C GPS (e.g., SpeedyBee F405 V4 + BLS 60A)",
+                                note: "Built for long-range cruising and endurance on 6S."
+                            }
+                        };
+                        const TIPS = {
+                            freestyle: "Prioritize responsive torque and durable props for hard maneuvers.",
+                            cinematic: "Aim for smooth throttle response, lower vibration, and steady hover.",
+                            long: "Choose lower KV and larger, lighter props to maximize efficiency and airtime."
+                        };
+                        const sizeEl = document.getElementById("picker-size");
+                        const purposeEl = document.getElementById("picker-purpose");
+                        const outEl = document.getElementById("picker-output");
+                        const copyBtn = document.getElementById("picker-copy");
+                        if (!sizeEl || !purposeEl || !outEl) return;
+                        function getSummaryText() {
+                            const d = DATA[sizeEl.value];
+                            const tip = TIPS[purposeEl.value];
+                            return "Size: " + d.label + "\nPropeller: " + d.props + "\nMotor: " + d.motors + " (" + d.kv + ")\nBattery: " + d.cells + "\nFC/ESC: " + d.fc + "\nTip: " + tip;
+                        }
+                        function render() {
+                            const d = DATA[sizeEl.value];
+                            const tip = TIPS[purposeEl.value];
+                            outEl.innerHTML =
+                                "<p class=\"mb-1\"><strong>Size:</strong> " + d.label + "</p>" +
+                                "<p class=\"mb-1\"><strong>Propeller:</strong> " + d.props + "</p>" +
+                                "<p class=\"mb-1\"><strong>Motor:</strong> " + d.motors + " (" + d.kv + ")</p>" +
+                                "<p class=\"mb-1\"><strong>Battery:</strong> " + d.cells + "</p>" +
+                                "<p class=\"mb-1\"><strong>Recommended FC/ESC:</strong> " + d.fc + "</p>" +
+                                "<p class=\"mb-1\"><strong>Purpose tip:</strong> " + tip + "</p>" +
+                                "<p class=\"mb-0 text-muted small\">" + d.note + "</p>";
+                        }
+                        sizeEl.addEventListener("change", render);
+                        purposeEl.addEventListener("change", render);
+                        if (copyBtn) {
+                            copyBtn.addEventListener("click", function () {
+                                navigator.clipboard && navigator.clipboard.writeText(getSummaryText());
+                                copyBtn.textContent = "Copied!";
+                                setTimeout(function () { copyBtn.textContent = "Copy build summary"; }, 1500);
+                            });
+                        }
+                        render();
+                    })();
+                    </script>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Service End -->
-
-
-    <!-- About Start -->
-    <div class="container-xxl py-5">
-        <div class="container">
-            <div class="row g-5">
-                <div class="col-lg-6 pt-4" style="min-height: 400px;">
-                    <div class="position-relative h-100 wow fadeIn" data-wow-delay="0.1s">
-                        <img class="position-absolute img-fluid w-100 h-100" src="img/about.jpg" style="object-fit: cover;" alt="">
-                        <div class="position-absolute top-0 end-0 mt-n4 me-n4 py-4 px-5" style="background: rgba(0, 0, 0, .08);">
-                            <h1 class="display-4 text-white mb-0">15 <span class="fs-4">Years</span></h1>
-                            <h4 class="text-white">Experience</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <h6 class="text-primary text-uppercase">// About Quadcopters //</h6>
-                    <h1 class="mb-4"><span class="text-primary">CarServ</span> Is The Best Place For Your Auto Care</h1>
-                    <p class="mb-4">Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet</p>
-                    <div class="row g-4 mb-3 pb-3">
-                        <div class="col-12 wow fadeIn" data-wow-delay="0.1s">
-                            <div class="d-flex">
-                                <div class="bg-light d-flex flex-shrink-0 align-items-center justify-content-center mt-1" style="width: 45px; height: 45px;">
-                                    <span class="fw-bold text-secondary">01</span>
-                                </div>
-                                <div class="ps-3">
-                                    <h6>Professional & Expert</h6>
-                                    <span>Diam dolor diam ipsum sit amet diam et eos</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12 wow fadeIn" data-wow-delay="0.3s">
-                            <div class="d-flex">
-                                <div class="bg-light d-flex flex-shrink-0 align-items-center justify-content-center mt-1" style="width: 45px; height: 45px;">
-                                    <span class="fw-bold text-secondary">02</span>
-                                </div>
-                                <div class="ps-3">
-                                    <h6>Quality Servicing Center</h6>
-                                    <span>Diam dolor diam ipsum sit amet diam et eos</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12 wow fadeIn" data-wow-delay="0.5s">
-                            <div class="d-flex">
-                                <div class="bg-light d-flex flex-shrink-0 align-items-center justify-content-center mt-1" style="width: 45px; height: 45px;">
-                                    <span class="fw-bold text-secondary">03</span>
-                                </div>
-                                <div class="ps-3">
-                                    <h6>Awards Winning Workers</h6>
-                                    <span>Diam dolor diam ipsum sit amet diam et eos</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="" class="btn btn-primary py-3 px-5">Read More<i class="fa fa-arrow-right ms-3"></i></a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- About End -->
-
-
-    <!-- Fact Start -->
-    <div class="container-fluid fact bg-dark my-5 py-5">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.1s">
-                    <i class="fa fa-check fa-2x text-white mb-3"></i>
-                    <h2 class="text-white mb-2" data-toggle="counter-up">1234</h2>
-                    <p class="text-white mb-0">Years Experience</p>
-                </div>
-                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.3s">
-                    <i class="fa fa-users-cog fa-2x text-white mb-3"></i>
-                    <h2 class="text-white mb-2" data-toggle="counter-up">1234</h2>
-                    <p class="text-white mb-0">Expert Technicians</p>
-                </div>
-                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.5s">
-                    <i class="fa fa-users fa-2x text-white mb-3"></i>
-                    <h2 class="text-white mb-2" data-toggle="counter-up">1234</h2>
-                    <p class="text-white mb-0">Satisfied Clients</p>
-                </div>
-                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.7s">
-                    <i class="fa fa-car fa-2x text-white mb-3"></i>
-                    <h2 class="text-white mb-2" data-toggle="counter-up">1234</h2>
-                    <p class="text-white mb-0">Compleate Projects</p>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Fact End -->
-
-
-    <!-- Team Start -->
-    <div class="container-xxl py-5">
-        <div class="container">
-            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
-                <h6 class="text-primary text-uppercase">// Our Technicians //</h6>
-                <h1 class="mb-5">Our Expert Technicians</h1>
-            </div>
-            <div class="row g-4">
-                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="team-item">
-                        <div class="position-relative overflow-hidden">
-                            <img class="img-fluid" src="img/team-1.jpg" alt="">
-                            <div class="team-overlay position-absolute start-0 top-0 w-100 h-100">
-                                <a class="btn btn-square mx-1" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-square mx-1" href=""><i class="fab fa-twitter"></i></a>
-                                <a class="btn btn-square mx-1" href=""><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                        <div class="bg-light text-center p-4">
-                            <h5 class="fw-bold mb-0">Full Name</h5>
-                            <small>Designation</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="team-item">
-                        <div class="position-relative overflow-hidden">
-                            <img class="img-fluid" src="img/team-2.jpg" alt="">
-                            <div class="team-overlay position-absolute start-0 top-0 w-100 h-100">
-                                <a class="btn btn-square mx-1" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-square mx-1" href=""><i class="fab fa-twitter"></i></a>
-                                <a class="btn btn-square mx-1" href=""><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                        <div class="bg-light text-center p-4">
-                            <h5 class="fw-bold mb-0">Full Name</h5>
-                            <small>Designation</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="team-item">
-                        <div class="position-relative overflow-hidden">
-                            <img class="img-fluid" src="img/team-3.jpg" alt="">
-                            <div class="team-overlay position-absolute start-0 top-0 w-100 h-100">
-                                <a class="btn btn-square mx-1" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-square mx-1" href=""><i class="fab fa-twitter"></i></a>
-                                <a class="btn btn-square mx-1" href=""><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                        <div class="bg-light text-center p-4">
-                            <h5 class="fw-bold mb-0">Full Name</h5>
-                            <small>Designation</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
-                    <div class="team-item">
-                        <div class="position-relative overflow-hidden">
-                            <img class="img-fluid" src="img/team-4.jpg" alt="">
-                            <div class="team-overlay position-absolute start-0 top-0 w-100 h-100">
-                                <a class="btn btn-square mx-1" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-square mx-1" href=""><i class="fab fa-twitter"></i></a>
-                                <a class="btn btn-square mx-1" href=""><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                        <div class="bg-light text-center p-4">
-                            <h5 class="fw-bold mb-0">Full Name</h5>
-                            <small>Designation</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Team End -->
-        
+    <!-- Content End -->
 
     <!-- Footer Start -->
     <div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
         <div class="container py-5">
             <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">Address</h4>
-                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>Bengaluru, India</p>
-                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>sumukhashivashankar@outlook.com</p>
-                    <div class="d-flex pt-2">
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
-                    </div>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-light mb-4">About</h4>
+                    <p class="mb-2">A beginner-friendly guide to quadcopter parts, specs, and choosing matched components.</p>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">placeholder</h4>
-                    <h6 class="text-light">placeholder:</h6>
-                    <p class="mb-4">placeholder</p>
-                    <h6 class="text-light">placeholder:</h6>
-                    <p class="mb-0">placeholder</p>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-light mb-4">Components</h4>
+                    <a class="btn btn-link" href="Frame.html">Frame</a>
+                    <a class="btn btn-link" href="Motor.html">Motor</a>
+                    <a class="btn btn-link" href="Propeller.html">Propeller</a>
+                    <a class="btn btn-link" href="Battery.html">Battery</a>
+                    <a class="btn btn-link" href="Flight_Controllers.html">Flight Controllers</a>
+                    <a class="btn btn-link" href="Speed_Controllers.html">Speed Controllers</a>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">Services</h4>
-                    <a class="btn btn-link" href="">Diagnostic Test</a>
-                    <a class="btn btn-link" href="">Engine Servicing</a>
-                    <a class="btn btn-link" href="">Tires Replacement</a>
-                    <a class="btn btn-link" href="">Oil Changing</a>
-                    <a class="btn btn-link" href="">Vacuam Cleaning</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">Services</h4>
-                    <a class="btn btn-link" href="">Diagnostic Test</a>
-                    <a class="btn btn-link" href="">Engine Servicing</a>
-                    <a class="btn btn-link" href="">Tires Replacement</a>
-                    <a class="btn btn-link" href="">Oil Changing</a>
-                    <a class="btn btn-link" href="">Vacuam Cleaning</a>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-light mb-4">Guides</h4>
+                    <a class="btn btn-link" href="Choose_equipment.html">Choose Equipment</a>
+                    <a class="btn btn-link" href="Quick_read.html">Quick Read</a>
+                    <a class="btn btn-link" href="about.html">About</a>
                 </div>
             </div>
         </div>
@@ -351,13 +805,13 @@
             <div class="copyright">
                 <div class="row">
                     <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                        &copy; <a class="border-bottom" href="#">Sumukha S</a></div>
+                        &copy; <a class="border-bottom" href="index.html">Sumukha S</a>
+                    </div>
                     <div class="col-md-6 text-center text-md-end">
                         <div class="footer-menu">
-                            <a href="">Home</a>
-                            <a href="">Cookies</a>
-                            <a href="">Help</a>
-                            <a href="">FQAs</a>
+                            <a href="index.html">Home</a>
+                            <a href="Quick_read.html">Quick Read</a>
+                            <a href="about.html">About</a>
                         </div>
                     </div>
                 </div>
@@ -366,22 +820,14 @@
     </div>
     <!-- Footer End -->
 
-
     <!-- Back to Top -->
     <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
-
 
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="lib/wow/wow.min.js"></script>
     <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/counterup/counterup.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-    <script src="lib/tempusdominus/js/moment.min.js"></script>
-    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
-    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>

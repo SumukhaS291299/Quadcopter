@@ -1,4 +1,8 @@
 /********** Template CSS **********/
+html {
+    scroll-behavior: smooth;
+}
+
 :root {
     --primary: #D81324;
     --secondary: #0B2154;
@@ -409,4 +413,315 @@
 .fpv-table td,
 .fpv-table tr {
     transition: 0.25s ease;
+}
+
+
+/*** Smooth Content Animations & Mobile Polish ***/
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content-animate {
+    animation: fadeSlideUp 0.6s ease-out both;
+}
+
+.card,
+.team-item,
+.service .nav-link,
+.testimonial-item {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover,
+.team-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.08);
+}
+
+#parts-picker {
+    animation: fadeSlideUp 0.7s ease-out 0.1s both;
+}
+
+#picker-output {
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.fpv-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 767.98px) {
+    .navbar-brand h2 {
+        font-size: 1.25rem;
+    }
+
+    .display-3 {
+        font-size: 2rem;
+    }
+
+    .container-xxl.py-5 {
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+
+    .page-header-inner {
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+
+    .back-to-top {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+/* Staggered content animations for generated pages */
+.content-animate h2 {
+    animation: fadeSlideUp 0.55s ease-out 0.1s both;
+}
+
+.content-animate p {
+    animation: fadeSlideUp 0.55s ease-out 0.18s both;
+}
+
+.content-animate ul {
+    animation: fadeSlideUp 0.55s ease-out 0.24s both;
+}
+
+.content-animate img {
+    animation: fadeSlideUp 0.65s ease-out 0.28s both;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.content-animate img:hover {
+    transform: scale(1.015);
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 575.98px) {
+    .content-animate h2 {
+        font-size: 1.35rem;
+    }
+
+    .content-animate ul {
+        padding-left: 1.15rem;
+    }
+
+    #parts-picker {
+        padding: 1rem !important;
+    }
+}
+
+/* ============================================
+   QUADCOPTERS FPV / AEROSPACE THEME OVERRIDE
+   ============================================ */
+:root {
+    --primary: #0EA5E9;        /* Electric Sky Cyan (main accent) */
+    --primary-dark: #0284C7;   /* Hover / active cyan */
+    --accent: #F97316;         /* Signal Orange (subtle FPV pop) */
+    --secondary: #0F172A;      /* Deep Slate Navy (headings / footer) */
+    --light: #F1F5F9;          /* Cool off-white section background */
+    --surface: #FFFFFF;        /* Card background */
+    --text-muted: #475569;     /* Crisp readable body gray */
+    --dark: #0B1120;           /* Near-black midnight */
+}
+
+body {
+    background-color: #F8FAFC;
+    color: #1E293B;
+}
+
+/* Override Bootstrap's hardcoded primary red */
+.text-primary { color: var(--primary) !important; }
+.bg-primary { background-color: var(--primary) !important; }
+.border-primary { border-color: var(--primary) !important; }
+
+.btn-primary {
+    background: linear-gradient(135deg, #0EA5E9, #2563EB);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0284C7, #1D4ED8);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+    border-radius: 0.5rem;
+}
+.btn-outline-primary:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+/* Navbar: crisp glass/slate feel instead of plain shop bar */
+.navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid #E2E8F0;
+}
+.navbar-light .navbar-nav .nav-link.active,
+.navbar-light .navbar-nav .nav-link:hover {
+    color: var(--primary) !important;
+}
+
+/* Page header overlay: cool dark navy gradient instead of heavy black */
+.page-header-inner {
+    background: linear-gradient(120deg, rgba(11, 17, 32, 0.88), rgba(14, 165, 233, 0.35)) !important;
+}
+
+/* Cards & Component Grid: elevated modern guide look */
+.card,
+#components .d-flex {
+    background: var(--surface);
+    border: 1px solid #E2E8F0;
+    border-radius: 0.85rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+#components .d-flex:hover,
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(14, 165, 233, 0.5);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+/* Inline code badges (2207, 6S, 30.5×30.5 mm) pop cleanly */
+code {
+    background-color: #E0F2FE;
+    color: #0369A1;
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.35rem;
+    font-weight: 600;
+    font-size: 0.88em;
+}
+
+/* Active tabs & pills (Flight_Controllers.html & index.html) */
+.nav-pills .nav-link.active,
+.fc-pill-nav .nav-link.active {
+    background: linear-gradient(135deg, #0F172A, #1E293B) !important;
+    border-color: var(--primary) !important;
+    color: #fff !important;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2) !important;
+}
+.nav-pills .nav-link.active i {
+    color: var(--primary) !important;
+}
+
+/* Footer: deep midnight slate instead of flat charcoal */
+.footer {
+    background: linear-gradient(180deg, #0F172A 0%, #0B1120 100%) !important;
+    border-top: 3px solid var(--primary);
+}
+.footer .btn.btn-link:hover {
+    color: var(--primary) !important;
+}
+
+/* Small accent tweak for badges & back-to-top */
+.badge.bg-primary {
+    background-color: var(--accent) !important;
+}
+.back-to-top {
+    border-radius: 50%;
+}
+
+/* Crisp footer text & link contrast */
+.footer,
+.footer p,
+.footer h4 {
+    color: #F8FAFC !important;
+}
+
+.footer .btn.btn-link {
+    display: block;
+    color: #CBD5E1 !important;
+    text-align: left;
+    padding: 0;
+    margin-bottom: 5px;
+    text-decoration: none;
+}
+
+.footer .btn.btn-link:hover {
+    color: var(--primary, #0EA5E9) !important;
+}
+
+.footer a.text-light {
+    color: #E2E8F0 !important;
+}
+
+/* Run CSS animations only once by default */
+.animated,
+.wow {
+    animation-iteration-count: 1 !important;
+    animation-fill-mode: both !important;
+}
+
+/* Halo glow effect for showcase clip between hero and Components */
+.showcase-halo {
+    position: relative;
+    border-radius: 1rem;
+    padding: 4px;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.75), rgba(37, 99, 235, 0.45), rgba(249, 115, 22, 0.45));
+    box-shadow: 0 0 35px rgba(14, 165, 233, 0.35), 0 0 70px rgba(37, 99, 235, 0.2);
+}
+
+.showcase-halo > video {
+    border-radius: calc(1rem - 4px);
+}
+
+/* Richer ambient page background & section pop */
+body {
+    background:
+        radial-gradient(circle at 10% 10%, rgba(14, 165, 233, 0.08), transparent 35%),
+        radial-gradient(circle at 90% 25%, rgba(37, 99, 235, 0.07), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(249, 115, 22, 0.05), transparent 45%),
+        #F1F5F9 !important;
+}
+
+.container-xxl.service,
+#components {
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.04);
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+#parts-picker {
+    background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%) !important;
+    border: 1px solid rgba(14, 165, 233, 0.25) !important;
+    box-shadow: 0 12px 30px rgba(14, 165, 233, 0.08) !important;
+}
+
+.nav-pills .nav-link:not(.active) {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #0F172A;
+}
+
+.nav-pills .nav-link:not(.active):hover {
+    border-color: var(--primary);
+    background: #F0F9FF;
 }

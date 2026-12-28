@@ -3,19 +3,18 @@
 
 <head>
     <meta charset="utf-8">
-    <title>CarServ - Car Repair HTML Template</title>
+    <title>Choose Equipment | Quadcopters</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="" name="keywords">
-    <meta content="" name="description">
+    <meta content="quadcopter, drone, FPV, Choose Equipment" name="keywords">
+    <meta content="Choose Equipment guide for beginner quadcopter builders." name="description">
 
     <!-- Favicon -->
-    <link href="img\drone.svg" rel="icon">
+    <link href="img/drone.svg" rel="icon">
 
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Ubuntu:wght@400;500&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Ubuntu:wght@400;500&display=swap" rel="stylesheet">
 
     <!-- Icon Font Stylesheet -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
@@ -23,8 +22,6 @@
 
     <!-- Libraries Stylesheet -->
     <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
 
     <!-- Customized Bootstrap Stylesheet -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
@@ -35,23 +32,17 @@
 
 <body>
     <!-- Spinner Start -->
-    <div id="spinner"
-        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
         <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
             <span class="sr-only">Loading...</span>
         </div>
     </div>
     <!-- Spinner End -->
 
-
-
-
-
     <!-- Navbar Start -->
     <nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
         <a href="index.html" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
-            <h2 class="m-0 text-primary"><img src="img/frame.png" alt="Drone Image" width="32" height="32"> Quadcopters
-            </h2>
+            <h2 class="m-0 text-primary"><img src="img/frame.png" alt="Drone Image" width="32" height="32"> Quadcopters</h2>
         </a>
         <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
             <span class="navbar-toggler-icon"></span>
@@ -59,682 +50,206 @@
         <div class="collapse navbar-collapse" id="navbarCollapse">
             <div class="navbar-nav ms-auto p-4 p-lg-0">
                 <a href="index.html" class="nav-item nav-link">Home</a>
-                <a href="index.html" class="nav-item nav-link active">Flight controller</a>
-                <a href="service.html" class="nav-item nav-link">Services</a>
+                <a href="about.html" class="nav-item nav-link">About</a>
+                <a href="Choose_equipment.html" class="nav-item nav-link">Choose Equipment</a>
                 <div class="nav-item dropdown">
                     <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
                     <div class="dropdown-menu fade-up m-0">
-                        <div class="dropdown-menu fade-up m-0">
-                            <a href="Frame.html" class="dropdown-item">Frame</a>
-                            <a href="Flight_Controllers.html" class="dropdown-item">Flight Controllers</a>
-                            <a href="Motor.html" class="dropdown-item">Motor</a>
-                            <a href="Speed_Controllers.html" class="dropdown-item">Speed Controllers</a>
-                            <a href="Battery.html" class="dropdown-item">Battery</a>
-                            <a href="Propeller.html" class="dropdown-item">Propeller</a>
-                            <a href="Quick_read.html" class="dropdown-item">Quick read</a>
-                            <a href="404.html" class="dropdown-item"></a>
-                        </div>
+                        <a href="Frame.html" class="dropdown-item">Frame</a>
+                        <a href="Flight_Controllers.html" class="dropdown-item">Flight Controllers</a>
+                        <a href="Motor.html" class="dropdown-item">Motor</a>
+                        <a href="Speed_Controllers.html" class="dropdown-item">Speed Controllers</a>
+                        <a href="Battery.html" class="dropdown-item">Battery</a>
+                        <a href="Propeller.html" class="dropdown-item">Propeller</a>
+                        <a href="Quick_read.html" class="dropdown-item">Quick read</a>
                     </div>
                 </div>
-                <a href="contact.html" class="nav-item nav-link">Contact</a>
             </div>
-            <a href="" class="btn btn-primary py-4 px-lg-5 d-none d-lg-block">Get A Quote<i
-                    class="fa fa-arrow-right ms-3"></i></a>
         </div>
     </nav>
     <!-- Navbar End -->
 
-
-    <div class="container">
-        <header>
-            <div class="logo">FPV</div>
-            <div>
-                <h1>FPV Setup Interactive Table</h1>
-                <p class="lead">Click any cell (motor size, KV, weight, etc.) to highlight all matching rows. FPV-themed
-                    interface.</p>
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header mb-5 p-0" style="background-image: url(img/Drone.png);">
+        <div class="container-fluid page-header-inner py-5">
+            <div class="container text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Choose Equipment</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center text-uppercase">
+                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li class="breadcrumb-item text-white active" aria-current="page">Choose Equipment</li>
+                    </ol>
+                </nav>
             </div>
-        </header>
-
-        <div class="controls">
-            <div class="searchBox" title="Type to filter rows">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:0.7">
-                    <path d="M21 21l-4.35-4.35" stroke="white" stroke-width="1.4" stroke-linecap="round"></path>
-                    <circle cx="11" cy="11" r="6" stroke="white" stroke-width="1.4" stroke-linecap="round"></circle>
-                </svg>
-                <input id="searchInput" placeholder="Search (e.g., 3S, 1103, 450-650, Tiny whoop)" />
-                <button id="clearSearch" class="btn" title="Clear search">Clear</button>
-            </div>
-
-            <button id="resetBtn" class="btn primary" title="Reset highlights">Reset Highlight</button>
-            <div style="flex:1"></div>
-        </div>
-
-        <div class="instructions">
-            <strong>Instructions:</strong> Click any cell to highlight rows containing that exact text fragment
-            (substring matching). Click the same cell again to clear. Using the search box filters rows in-place —
-            highlighting still works on the filtered subset.
-        </div>
-
-        <div class="tableWrap">
-            <table class="fpv-table table table-bordered table-striped" id="fpvTable" role="grid" aria-label="FPV setups">
-                <thead>
-                    <tr>
-                        <th>Prop Size</th>
-                        <th>Class</th>
-                        <th>Cell Count</th>
-                        <th>Motor Size</th>
-                        <th>Motor KV</th>
-                        <th>LiPo Battery mAh</th>
-                        <th>Dry Weight</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Full dataset rows start -->
-                    <tr>
-                        <td>31mm (1.2") Triblade</td>
-                        <td>Tiny whoop 65mm</td>
-                        <td>1S</td>
-                        <td>0702, 0802</td>
-                        <td>23000-30000</td>
-                        <td>260, 300, 450</td>
-                        <td>16-22g</td>
-                    </tr>
-                    <tr>
-                        <td>31mm (1.2") Twoblade</td>
-                        <td>Tiny whoop 65mm</td>
-                        <td>1S</td>
-                        <td>0702, 0802</td>
-                        <td>30000+</td>
-                        <td>300</td>
-                        <td>16-22g</td>
-                    </tr>
-
-                    <tr>
-                        <td>40mm (1.6") Triblade</td>
-                        <td>Tiny whoop 75mm</td>
-                        <td>1S</td>
-                        <td>0802, 1002</td>
-                        <td>20000-23000</td>
-                        <td>450-550</td>
-                        <td>20-30g</td>
-                    </tr>
-                    <tr>
-                        <td>Tiny whoop 75mm</td>
-                        <td></td>
-                        <td>2S</td>
-                        <td>0802, 1002, 1102</td>
-                        <td>12000-14000</td>
-                        <td>450-650</td>
-                        <td>30-50g</td>
-                    </tr>
-                    <tr>
-                        <td>Tiny whoop 75mm</td>
-                        <td></td>
-                        <td>3S</td>
-                        <td>1102, 1103</td>
-                        <td>8000-11000</td>
-                        <td>300-650</td>
-                        <td>40-70g</td>
-                    </tr>
-
-                    <tr>
-                        <td>40mm (1.6") Twoblade</td>
-                        <td>Tiny whoop 75mm</td>
-                        <td>1S</td>
-                        <td>0802, 1002</td>
-                        <td>23000-25000</td>
-                        <td>450-550</td>
-                        <td>20-30g</td>
-                    </tr>
-                    <tr>
-                        <td>Tiny whoop 75mm</td>
-                        <td></td>
-                        <td>2S</td>
-                        <td>0802, 1002</td>
-                        <td>14000+</td>
-                        <td>450-650</td>
-                        <td>30-50g</td>
-                    </tr>
-
-                    <tr>
-                        <td>2" Triblade</td>
-                        <td>Cinewhoop</td>
-                        <td>2S</td>
-                        <td>1003, 1103</td>
-                        <td>11000-15000</td>
-                        <td>450-650</td>
-                        <td>70-90g</td>
-                    </tr>
-                    <tr>
-                        <td>Cinewhoop</td>
-                        <td></td>
-                        <td>3S</td>
-                        <td>1103, 1104, 1203, 1303</td>
-                        <td>6000-7500</td>
-                        <td>450-650</td>
-                        <td>80-100g</td>
-                    </tr>
-                    <tr>
-                        <td>Cinewhoop</td>
-                        <td></td>
-                        <td>4S</td>
-                        <td>1303, 1304</td>
-                        <td>5000-6000</td>
-                        <td>450-720</td>
-                        <td>120-140g</td>
-                    </tr>
-
-                    <tr>
-                        <td>1.6" Triblade</td>
-                        <td>Ultralight</td>
-                        <td>1S</td>
-                        <td>1002</td>
-                        <td>21000-23000</td>
-                        <td>450-650</td>
-                        <td>30g</td>
-                    </tr>
-
-                    <tr>
-                        <td>2" Triblade</td>
-                        <td>Ultralight</td>
-                        <td>1S</td>
-                        <td>1002, 1003, 1102</td>
-                        <td>20000-23000</td>
-                        <td>450-650</td>
-                        <td>30-40g</td>
-                    </tr>
-                    <tr>
-                        <td>Ultralight</td>
-                        <td></td>
-                        <td>2S</td>
-                        <td>1002, 1003, 1103</td>
-                        <td>10000-14000</td>
-                        <td>450-650</td>
-                        <td>30-50g</td>
-                    </tr>
-                    <tr>
-                        <td>Ultralight</td>
-                        <td></td>
-                        <td>3S</td>
-                        <td>1103, 1105</td>
-                        <td>6000-8000</td>
-                        <td>300-450</td>
-                        <td>60-100g</td>
-                    </tr>
-                    <tr>
-                        <td>Ultralight</td>
-                        <td></td>
-                        <td>4S</td>
-                        <td>1105, 1106</td>
-                        <td>5000-6000</td>
-                        <td>450-650</td>
-                        <td>70-130g</td>
-                    </tr>
-
-                    <tr>
-                        <td>2.5" Triblade</td>
-                        <td>Ultralight</td>
-                        <td>2S</td>
-                        <td>1203, 1204, 1303</td>
-                        <td>7500</td>
-                        <td>450-650</td>
-                        <td>55-70g</td>
-                    </tr>
-                    <tr>
-                        <td>Ultralight</td>
-                        <td></td>
-                        <td>3S</td>
-                        <td>1203, 1204, 1303</td>
-                        <td>6000</td>
-                        <td>450-650</td>
-                        <td>120-140g</td>
-                    </tr>
-                    <tr>
-                        <td>Ultralight</td>
-                        <td></td>
-                        <td>4S</td>
-                        <td>1404</td>
-                        <td>4500</td>
-                        <td>450-850</td>
-                        <td>140-180g</td>
-                    </tr>
-                    <tr>
-                        <td>Cinewhoop</td>
-                        <td></td>
-                        <td>4S</td>
-                        <td>1404</td>
-                        <td>4500-5000</td>
-                        <td>650-850</td>
-                        <td>140-180g</td>
-                    </tr>
-
-                    <tr>
-                        <td>2.5" Two-Blade</td>
-                        <td>Ultralight</td>
-                        <td>1S</td>
-                        <td>1102, 1103</td>
-                        <td>13000-15000</td>
-                        <td>300-450</td>
-                        <td>25-35g</td>
-                    </tr>
-                    <tr>
-                        <td>Ultralight</td>
-                        <td></td>
-                        <td>2S</td>
-                        <td>1203, 1204, 1303</td>
-                        <td>7500-10000</td>
-                        <td>450-550</td>
-                        <td>40-60g</td>
-                    </tr>
-                    <tr>
-                        <td>Ultralight</td>
-                        <td></td>
-                        <td>3S</td>
-                        <td>1203, 1204, 1303</td>
-                        <td>6000-8000</td>
-                        <td>450-550</td>
-                        <td>45-65g</td>
-                    </tr>
-                    <tr>
-                        <td>Ultralight</td>
-                        <td></td>
-                        <td>4S</td>
-                        <td>1303, 1404</td>
-                        <td>4500-6000</td>
-                        <td>450-650</td>
-                        <td>55-90g</td>
-                    </tr>
-
-                    <tr>
-                        <td>3" Triblade</td>
-                        <td>Freestyle</td>
-                        <td>2S</td>
-                        <td>1303, 1404</td>
-                        <td>4500-5500</td>
-                        <td>550-650</td>
-                        <td>70-100g</td>
-                    </tr>
-                    <tr>
-                        <td>Freestyle</td>
-                        <td></td>
-                        <td>3S</td>
-                        <td>1303, 1404, 1407</td>
-                        <td>4000-5000</td>
-                        <td>550-850</td>
-                        <td>90-200g</td>
-                    </tr>
-                    <tr>
-                        <td>Freestyle</td>
-                        <td></td>
-                        <td>4S</td>
-                        <td>1404, 1407, 1506</td>
-                        <td>3000-4200</td>
-                        <td>450-850</td>
-                        <td>140-260g</td>
-                    </tr>
-                    <tr>
-                        <td>Freestyle</td>
-                        <td></td>
-                        <td>6S</td>
-                        <td>1506, 1507</td>
-                        <td>2700-3000</td>
-                        <td>550-850</td>
-                        <td>150-280g</td>
-                    </tr>
-
-                    <tr>
-                        <td>3" Two-Blade</td>
-                        <td>Long Range</td>
-                        <td>1S</td>
-                        <td>1103, 1202, 1203</td>
-                        <td>10000-12000</td>
-                        <td>Li-Ion 2500-3000mAh</td>
-                        <td>60-80g</td>
-                    </tr>
-
-                    <tr>
-                        <td>3" Two-Blade</td>
-                        <td>Ultralight</td>
-                        <td>1S</td>
-                        <td>1202.5, 1203, 1303</td>
-                        <td>11000-14000</td>
-                        <td>450</td>
-                        <td>30-50g</td>
-                    </tr>
-                    <tr>
-                        <td>Ultralight</td>
-                        <td></td>
-                        <td>2S</td>
-                        <td>1203, 1204, 1303</td>
-                        <td>6000-8000</td>
-                        <td>450</td>
-                        <td>40-60g</td>
-                    </tr>
-                    <tr>
-                        <td>Ultralight</td>
-                        <td></td>
-                        <td>3S</td>
-                        <td>1203, 1204, 1303, 1304</td>
-                        <td>4500-6500</td>
-                        <td>300-450</td>
-                        <td>55-75g</td>
-                    </tr>
-                    <tr>
-                        <td>Ultralight</td>
-                        <td></td>
-                        <td>4S</td>
-                        <td>1303, 1304, 1404</td>
-                        <td>3500-5000</td>
-                        <td>450-550</td>
-                        <td>60-80g</td>
-                    </tr>
-
-                    <tr>
-                        <td>3" Cinewhoop</td>
-                        <td></td>
-                        <td>4S</td>
-                        <td>1404, 2004</td>
-                        <td>3000-4000</td>
-                        <td>850-1300</td>
-                        <td>180-300g</td>
-                    </tr>
-                    <tr>
-                        <td>Cinewhoop</td>
-                        <td></td>
-                        <td>6S</td>
-                        <td>1404, 2004</td>
-                        <td>2500-3000</td>
-                        <td>850-1300</td>
-                        <td>180-300g</td>
-                    </tr>
-
-                    <tr>
-                        <td>3.5" Cinewhoop</td>
-                        <td></td>
-                        <td>4S</td>
-                        <td>2004, 2006, 2106</td>
-                        <td>2500-3500</td>
-                        <td>1300-1500</td>
-                        <td>250-350g</td>
-                    </tr>
-                    <tr>
-                        <td>Cinewhoop</td>
-                        <td></td>
-                        <td>6S</td>
-                        <td>2004, 2006, 2106</td>
-                        <td>1800-2500</td>
-                        <td>1000-1300</td>
-                        <td>250-350g</td>
-                    </tr>
-
-                    <tr>
-                        <td>3.5" Triblade</td>
-                        <td>Freestyle</td>
-                        <td>4S</td>
-                        <td>1404, 1504, 1604, 2004</td>
-                        <td>3500-4000</td>
-                        <td>850-1000</td>
-                        <td>150-200g</td>
-                    </tr>
-                    <tr>
-                        <td>Freestyle</td>
-                        <td></td>
-                        <td>6S</td>
-                        <td>1504, 1604, 2004, 2006</td>
-                        <td>2500-3000</td>
-                        <td>850-1000</td>
-                        <td>150-200g</td>
-                    </tr>
-
-                    <tr>
-                        <td>4" Triblade</td>
-                        <td>Freestyle</td>
-                        <td>4S</td>
-                        <td>2004</td>
-                        <td>2400-3000</td>
-                        <td>850-1000</td>
-                        <td>120-200g</td>
-                    </tr>
-                    <tr>
-                        <td>Freestyle</td>
-                        <td></td>
-                        <td>6S</td>
-                        <td>2004, 2106</td>
-                        <td>1800-2500</td>
-                        <td>650-850</td>
-                        <td>120-180g</td>
-                    </tr>
-
-                    <tr>
-                        <td>4" Two-Blade</td>
-                        <td>Long Range</td>
-                        <td>3S</td>
-                        <td>1404, 1504, 1604</td>
-                        <td>3000-4000</td>
-                        <td>Li-Ion 2500-3000mAh</td>
-                        <td>120-150g</td>
-                    </tr>
-                    <tr>
-                        <td>Long Range</td>
-                        <td></td>
-                        <td>4S</td>
-                        <td>1404, 1504, 1604</td>
-                        <td>2500-3000</td>
-                        <td>Li-Ion 2500-3000mAh</td>
-                        <td>150-200g</td>
-                    </tr>
-
-                    <tr>
-                        <td>5" Triblade</td>
-                        <td>Freestyle</td>
-                        <td>4S</td>
-                        <td>2306, 2207, 2208, 2308</td>
-                        <td>2300-2700</td>
-                        <td>1300-1500</td>
-                        <td>300-450g</td>
-                    </tr>
-                    <tr>
-                        <td>Freestyle</td>
-                        <td></td>
-                        <td>6S</td>
-                        <td>2306, 2207, 2208, 2308</td>
-                        <td>1700-2100</td>
-                        <td>1000-1300</td>
-                        <td>300-450g</td>
-                    </tr>
-                    <tr>
-                        <td>Freestyle</td>
-                        <td></td>
-                        <td>8S</td>
-                        <td>2306, 2207, 2208, 2308</td>
-                        <td>1500-1700</td>
-                        <td>1000-1100</td>
-                        <td>300-450g</td>
-                    </tr>
-                    <tr>
-                        <td>Racing</td>
-                        <td></td>
-                        <td>4S</td>
-                        <td>2306, 2207, 2208, 2308</td>
-                        <td>2500-3000</td>
-                        <td>1300-1500</td>
-                        <td>250-300g</td>
-                    </tr>
-                    <tr>
-                        <td>Racing</td>
-                        <td></td>
-                        <td>6S</td>
-                        <td>2306, 2207, 2208, 2308</td>
-                        <td>1900-2300</td>
-                        <td>1000-1300</td>
-                        <td>250-300g</td>
-                    </tr>
-
-                    <tr>
-                        <td>5" Two-Blade</td>
-                        <td>Ultralight</td>
-                        <td>4S</td>
-                        <td>2004, 2204, 2205</td>
-                        <td>2300-3000</td>
-                        <td>850-1000</td>
-                        <td>150-250g</td>
-                    </tr>
-                    <tr>
-                        <td>Ultralight</td>
-                        <td></td>
-                        <td>6S</td>
-                        <td>2004, 2204, 2205</td>
-                        <td>1600-2300</td>
-                        <td>650-850</td>
-                        <td>150-250g</td>
-                    </tr>
-
-                    <tr>
-                        <td>6"</td>
-                        <td>Freestyle</td>
-                        <td>4S</td>
-                        <td>2207, 2208, 2308, 2407</td>
-                        <td>2100-2500</td>
-                        <td>1300-1800</td>
-                        <td>300-450g</td>
-                    </tr>
-                    <tr>
-                        <td>Freestyle</td>
-                        <td></td>
-                        <td>6S</td>
-                        <td>2207, 2208, 2308, 2407</td>
-                        <td>1500-1900</td>
-                        <td>1000-1500</td>
-                        <td>300-450g</td>
-                    </tr>
-
-                    <tr>
-                        <td>7"</td>
-                        <td>Freestyle</td>
-                        <td>6S</td>
-                        <td>2806, 2807, 2808, 3106</td>
-                        <td>1200-1400</td>
-                        <td>2200-3000</td>
-                        <td>400-500g</td>
-                    </tr>
-                    <tr>
-                        <td>Long Range</td>
-                        <td></td>
-                        <td>4S</td>
-                        <td>2806, 2807, 2808, 3106</td>
-                        <td>1600-1900</td>
-                        <td>Li-ion 2500-4000mAh</td>
-                        <td>350-500g</td>
-                    </tr>
-                    <tr>
-                        <td>Long Range</td>
-                        <td></td>
-                        <td>6S</td>
-                        <td>2806, 2807, 2808, 3106</td>
-                        <td>980-1300</td>
-                        <td>Li-ion 2500-4000mAh</td>
-                        <td>350-500g</td>
-                    </tr>
-
-                    <tr>
-                        <td>8"</td>
-                        <td>Long Range</td>
-                        <td>6S</td>
-                        <td>2808, 2810, 2814</td>
-                        <td>900-1200</td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-
-                    <tr>
-                        <td>10"</td>
-                        <td>Long Range</td>
-                        <td>6S</td>
-                        <td>2814, 3110, 3115, 3214</td>
-                        <td>900</td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>Long Range</td>
-                        <td></td>
-                        <td>12S</td>
-                        <td>2814, 3110, 3115, 3214</td>
-                        <td>450</td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-
-                    <tr>
-                        <td>13"</td>
-                        <td>Long Range</td>
-                        <td>12S</td>
-                        <td>-</td>
-                        <td>330-360</td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-
-                    <tr>
-                        <td>15"</td>
-                        <td>Long Range</td>
-                        <td>12S</td>
-                        <td>-</td>
-                        <td>250</td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-                    <!-- Full dataset rows end -->
-                </tbody>
-            </table>
-        </div>
-
-        <div class="meta">
-            <div class="muted">Data source: original table provided (Oscar Liang reference)</div>
-            <div style="flex:1"></div>
-            <div class="muted">Single-filter highlighting • FPV theme</div>
         </div>
     </div>
+    <!-- Page Header End -->
 
+    <!-- Content Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-9 wow fadeInUp content-animate" data-wow-delay="0.1s">
+                    <p>Building a reliable quadcopter starts with matching every component to one target size. This page gives a quick overview of how the core parts fit together.</p>
+<h2 class="mt-4 mb-3">What it is</h2>
+<p>Every quadcopter class balances propeller size, motor stator, motor KV, LiPo cell count, and total weight (<code>g</code>). When one part is mismatched, the drone either overheats, flies poorly, or wastes battery energy. Picking parts as a single matched system prevents costly mistakes.</p>
+<h2 class="mt-4 mb-3">Key specs</h2>
+<ul class="mb-3">
+<li>Micro (<code>65 mm – 2.5 inch</code>): <code>31 mm – 2.5 inch</code> props, <code>0603 – 1404</code> motors, <code>5,000 – 25,000 KV</code>, <code>1S – 3S</code>.</li>
+<li>Small (<code>3 – 4 inch</code>): <code>3 – 4 inch</code> props, <code>1404 – 2204</code> motors, <code>2,400 – 5,000 KV</code>, <code>3S – 4S</code>.</li>
+<li>Medium (<code>5 inch</code>): <code>5 inch</code> props, <code>2207 – 2306.5</code> motors, <code>1,700 – 1,950 KV</code> (<code>6S</code>) or <code>2,400 – 2,750 KV</code> (<code>4S</code>).</li>
+<li>Large (<code>7 inch</code>): <code>7 inch</code> props, <code>2507 – 2810</code> motors, <code>1,300 – 1,600 KV</code>, <code>6S</code>.</li>
+</ul>
+<h2 class="mt-4 mb-3">How to choose</h2>
+<p>First pick your <a href="Frame.html">Frame guide</a> size based on where you plan to fly. Next use the interactive picker on the <a href="Battery.html">Battery guide</a> to confirm matching props, motors, and cell counts. Then check voltage (<code>V</code>) and current (<code>A</code>) headroom for your <a href="Flight_Controllers.html">Flight Controllers guide</a> and <a href="Speed_Controllers.html">Speed Controllers guide</a>.</p>
+<h2 class="mt-4 mb-3">Common mistakes</h2>
+<ul class="mb-3">
+<li>Mixing parts from different size classes (for example, <code>1204</code> motors with <code>5 inch</code> props).</li>
+<li>Upgrading from <code>4S</code> to <code>6S</code> without lowering motor KV.</li>
+<li>Skipping a test hover after changing <a href="Propeller.html">Propeller guide</a> size or battery weight (<code>g</code>).</li>
+</ul>
+<div class="rounded shadow-sm overflow-hidden my-4 bg-dark">
+    <video class="w-100 d-block" autoplay muted playsinline controls preload="metadata">
+        <source src="img/web_media/takeoff.mp4" type="video/mp4">
+    </video>
+</div>
 
+                    <section id="parts-picker" class="card shadow-sm my-5 p-4 border-0 bg-light">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                            <h2 class="h4 mb-0">Quick Part Picker</h2>
+                            <button type="button" id="picker-copy" class="btn btn-sm btn-outline-primary">Copy build summary</button>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="picker-size" class="form-label fw-semibold">Frame size</label>
+                                <select id="picker-size" class="form-select">
+                                    <option value="micro">Micro (65 mm – 2.5 inch)</option>
+                                    <option value="small">Small (3 – 4 inch)</option>
+                                    <option value="medium" selected>Medium (5 inch)</option>
+                                    <option value="large">Large (7 inch)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="picker-purpose" class="form-label fw-semibold">Purpose</label>
+                                <select id="picker-purpose" class="form-select">
+                                    <option value="freestyle" selected>Freestyle</option>
+                                    <option value="cinematic">Cinematic</option>
+                                    <option value="long">Long range</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="picker-output" class="bg-white rounded p-3 border"></div>
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            <a href="Frame.html" class="btn btn-sm btn-outline-secondary">Frame</a>
+                            <a href="Motor.html" class="btn btn-sm btn-outline-secondary">Motor</a>
+                            <a href="Propeller.html" class="btn btn-sm btn-outline-secondary">Propeller</a>
+                            <a href="Battery.html" class="btn btn-sm btn-outline-secondary">Battery</a>
+                            <a href="Flight_Controllers.html" class="btn btn-sm btn-outline-secondary">FC</a>
+                            <a href="Speed_Controllers.html" class="btn btn-sm btn-outline-secondary">ESC</a>
+                        </div>
+                    </section>
+                    <script>
+                    (function () {
+                        const DATA = {
+                            micro: {
+                                label: "Micro (65 mm – 2.5 inch)",
+                                props: "31 mm – 2.5 inch",
+                                motors: "0603 – 1404",
+                                kv: "5,000 – 25,000 KV",
+                                cells: "1S – 3S",
+                                note: "65 mm whoop: 31 mm props, 1S, 19,000–25,000 KV; 75 mm whoop: 40 mm props, 1S–2S, 8,000–12,000 KV; 2.5 inch toothpick: 2S–3S, 5,000–8,000 KV."
+                            },
+                            small: {
+                                label: "Small (3 – 4 inch)",
+                                props: "3 – 4 inch",
+                                motors: "1404 – 2204",
+                                kv: "2,400 – 5,000 KV",
+                                cells: "3S – 4S",
+                                note: "3 inch cinewhoop/micro: 3S–4S, 3,500–5,000 KV, 140–300 g typical. 4 inch cruiser: 4S (or light 6S), 2,400–3,000 KV."
+                            },
+                            medium: {
+                                label: "Medium (5 inch)",
+                                props: "5 inch",
+                                motors: "2207 – 2306.5",
+                                kv: "1,700 – 1,950 KV (6S) / 2,400 – 2,750 KV (4S)",
+                                cells: "4S – 6S",
+                                note: "6S is standard for 5 inch freestyle and racing; 4S is legacy."
+                            },
+                            large: {
+                                label: "Large (7 inch)",
+                                props: "7 inch",
+                                motors: "2507 – 2810",
+                                kv: "1,300 – 1,600 KV",
+                                cells: "6S",
+                                note: "Built for long-range cruising and endurance on 6S."
+                            }
+                        };
+                        const TIPS = {
+                            freestyle: "Prioritize responsive torque and durable props for hard maneuvers.",
+                            cinematic: "Aim for smooth throttle response, lower vibration, and steady hover.",
+                            long: "Choose lower KV and larger, lighter props to maximize efficiency and airtime."
+                        };
+                        const sizeEl = document.getElementById("picker-size");
+                        const purposeEl = document.getElementById("picker-purpose");
+                        const outEl = document.getElementById("picker-output");
+                        const copyBtn = document.getElementById("picker-copy");
+                        if (!sizeEl || !purposeEl || !outEl) return;
+                        function getSummaryText() {
+                            const d = DATA[sizeEl.value];
+                            const tip = TIPS[purposeEl.value];
+                            return "Size: " + d.label + "\nPropeller: " + d.props + "\nMotor: " + d.motors + " (" + d.kv + ")\nBattery: " + d.cells + "\nTip: " + tip;
+                        }
+                        function render() {
+                            const d = DATA[sizeEl.value];
+                            const tip = TIPS[purposeEl.value];
+                            outEl.innerHTML =
+                                "<p class=\"mb-1\"><strong>Size:</strong> " + d.label + "</p>" +
+                                "<p class=\"mb-1\"><strong>Propeller:</strong> " + d.props + "</p>" +
+                                "<p class=\"mb-1\"><strong>Motor:</strong> " + d.motors + " (" + d.kv + ")</p>" +
+                                "<p class=\"mb-1\"><strong>Battery:</strong> " + d.cells + "</p>" +
+                                "<p class=\"mb-1\"><strong>Purpose tip:</strong> " + tip + "</p>" +
+                                "<p class=\"mb-0 text-muted small\">" + d.note + "</p>";
+                        }
+                        sizeEl.addEventListener("change", render);
+                        purposeEl.addEventListener("change", render);
+                        if (copyBtn) {
+                            copyBtn.addEventListener("click", function () {
+                                navigator.clipboard && navigator.clipboard.writeText(getSummaryText());
+                                copyBtn.textContent = "Copied!";
+                                setTimeout(function () { copyBtn.textContent = "Copy build summary"; }, 1500);
+                            });
+                        }
+                        render();
+                    })();
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Content End -->
 
     <!-- Footer Start -->
     <div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
         <div class="container py-5">
             <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">Address</h4>
-                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>Bengaluru, India</p>
-                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>sumukhashivashankar@outlook.com</p>
-                    <div class="d-flex pt-2">
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
-                    </div>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-light mb-4">About</h4>
+                    <p class="mb-2">A beginner-friendly guide to quadcopter parts, specs, and choosing matched components.</p>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">placeholder</h4>
-                    <h6 class="text-light">placeholder:</h6>
-                    <p class="mb-4">placeholder</p>
-                    <h6 class="text-light">placeholder:</h6>
-                    <p class="mb-0">placeholder</p>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-light mb-4">Components</h4>
+                    <a class="btn btn-link" href="Frame.html">Frame</a>
+                    <a class="btn btn-link" href="Motor.html">Motor</a>
+                    <a class="btn btn-link" href="Propeller.html">Propeller</a>
+                    <a class="btn btn-link" href="Battery.html">Battery</a>
+                    <a class="btn btn-link" href="Flight_Controllers.html">Flight Controllers</a>
+                    <a class="btn btn-link" href="Speed_Controllers.html">Speed Controllers</a>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">Services</h4>
-                    <a class="btn btn-link" href="">Diagnostic Test</a>
-                    <a class="btn btn-link" href="">Engine Servicing</a>
-                    <a class="btn btn-link" href="">Tires Replacement</a>
-                    <a class="btn btn-link" href="">Oil Changing</a>
-                    <a class="btn btn-link" href="">Vacuam Cleaning</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">Services</h4>
-                    <a class="btn btn-link" href="">Diagnostic Test</a>
-                    <a class="btn btn-link" href="">Engine Servicing</a>
-                    <a class="btn btn-link" href="">Tires Replacement</a>
-                    <a class="btn btn-link" href="">Oil Changing</a>
-                    <a class="btn btn-link" href="">Vacuam Cleaning</a>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-light mb-4">Guides</h4>
+                    <a class="btn btn-link" href="Choose_equipment.html">Choose Equipment</a>
+                    <a class="btn btn-link" href="Quick_read.html">Quick Read</a>
+                    <a class="btn btn-link" href="about.html">About</a>
                 </div>
             </div>
         </div>
@@ -742,13 +257,13 @@
             <div class="copyright">
                 <div class="row">
                     <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                        &copy; <a class="border-bottom" href="#">Sumukha S</a></div>
+                        &copy; <a class="border-bottom" href="index.html">Sumukha S</a>
+                    </div>
                     <div class="col-md-6 text-center text-md-end">
                         <div class="footer-menu">
-                            <a href="">Home</a>
-                            <a href="">Cookies</a>
-                            <a href="">Help</a>
-                            <a href="">FQAs</a>
+                            <a href="index.html">Home</a>
+                            <a href="Quick_read.html">Quick Read</a>
+                            <a href="about.html">About</a>
                         </div>
                     </div>
                 </div>
@@ -757,26 +272,17 @@
     </div>
     <!-- Footer End -->
 
-
     <!-- Back to Top -->
     <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
-
 
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="lib/wow/wow.min.js"></script>
     <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/counterup/counterup.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-    <script src="lib/tempusdominus/js/moment.min.js"></script>
-    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
-    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
-    <script src="js/interactive_table.js"></script>
 </body>
 
 </html>
