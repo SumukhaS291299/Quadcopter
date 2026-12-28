@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>FPV Setup Interactive Table — Click to Highlight</title>
+<style>
+  :root{
+    --bg:#080808;
+    --panel:#0f0f0f;
+    --muted:#bfbfbf;
+    --accent:#ff7a18; /* FPV orange */
+    --accent-2:#1b1b1b;
+    --highlight: rgba(255,122,24,0.14);
+    --dim: 0.18;
+    --glass: rgba(255,255,255,0.03);
+    --table-radius:10px;
+    --mono: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --shadow: 0 6px 24px rgba(0,0,0,0.6);
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    background: linear-gradient(180deg,#050505 0%, #0b0b0b 100%);
+    color:var(--muted);
+    font-family: var(--mono);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:18px;
+  }
+
+  .container{
+    max-width:1200px;
+    margin:0 auto;
+  }
+
+  header{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    margin-bottom:14px;
+  }
+  .logo{
+    width:56px;
+    height:56px;
+    border-radius:10px;
+    background:linear-gradient(135deg,var(--accent), #ff9b4a);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: 0 6px 18px rgba(255,122,24,0.12), var(--shadow);
+    color:#0a0a0a;
+    font-weight:700;
+  }
+  h1{
+    margin:0;
+    font-size:18px;
+    color:#fff;
+    letter-spacing:0.2px;
+  }
+  p.lead{
+    margin:6px 0 0 0;
+    color: #cfcfcf;
+    font-size:13px;
+  }
+
+  .controls {
+    display:flex;
+    gap:10px;
+    margin:16px 0;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .searchBox{
+    display:flex;
+    background:var(--panel);
+    padding:8px;
+    border-radius:8px;
+    align-items:center;
+    gap:8px;
+    border:1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.6) inset;
+  }
+  .searchBox input{
+    background:transparent;
+    border:0;
+    outline:0;
+    color:var(--muted);
+    width:340px;
+    font-size:14px;
+  }
+  .btn{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.06);
+    color:var(--muted);
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:13px;
+  }
+  .btn.primary{
+    background: linear-gradient(90deg,var(--accent) 0%, #ff9b4a 100%);
+    color:#050505;
+    border:none;
+    box-shadow: 0 8px 26px rgba(255,122,24,0.12);
+  }
+  .help {
+    font-size:13px;
+    color:#cfcfcf;
+    margin-bottom:8px;
+  }
+
+  .tableWrap{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius: var(--table-radius);
+    padding:12px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255,255,255,0.03);
+    overflow:auto;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:980px;
+  }
+  thead th{
+    position:sticky;
+    top:0;
+    z-index:2;
+    background:linear-gradient(180deg, rgba(10,10,10,0.92), rgba(18,18,18,0.92));
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13px;
+    padding:10px 12px;
+    border-bottom:1px solid rgba(255,255,255,0.03);
+    letter-spacing:0.2px;
+  }
+  tbody td{
+    padding:10px 12px;
+    border-bottom:1px dashed rgba(255,255,255,0.02);
+    font-size:13px;
+    color:var(--muted);
+    cursor:pointer;
+    white-space:nowrap;
+  }
+
+  tbody tr:hover td{
+    background: linear-gradient(90deg, rgba(255,255,255,0.012), rgba(255,255,255,0.006));
+  }
+
+  /* highlight & dim */
+  tbody tr.highlight td{
+    background: linear-gradient(90deg, rgba(255,122,24,0.14), rgba(255,122,24,0.06));
+    color: #fff;
+    transform: translateZ(0);
+  }
+  tbody tr.dim td{
+    opacity: var(--dim);
+    filter:grayscale(.2);
+  }
+
+  /* clicked active cell visual */
+  td.activeCell{
+    outline: 2px solid rgba(255,122,24,0.18);
+    box-shadow: 0 6px 20px rgba(255,122,24,0.06);
+    border-radius:6px;
+  }
+
+  .meta{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    margin-top:8px;
+    font-size:13px;
+    color:#cfcfcf;
+  }
+
+  .muted{
+    color:#a9a9a9;
+    font-size:13px;
+  }
+
+  /* responsive adjustments */
+  @media (max-width:980px){
+    .searchBox input{ width:160px; }
+    table{ min-width:900px; }
+  }
+  @media (max-width:720px){
+    header{ flex-direction:row; gap:12px; align-items:flex-start; }
+    .logo{ width:46px; height:46px; }
+    .container{ padding:8px; }
+  }
+
+  /* small badge style for column headers */
+  .colHint{
+    display:inline-block;
+    background: rgba(255,255,255,0.03);
+    padding:4px 8px;
+    border-radius:10px;
+    font-size:11px;
+    color:#ddd;
+    margin-left:8px;
+    vertical-align:middle;
+  }
+
+  /* instruction row */
+  .instructions{
+    margin:10px 0 14px 0;
+    padding:10px;
+    border-radius:8px;
+    background: linear-gradient(90deg, rgba(255,122,24,0.03), rgba(255,122,24,0.01));
+    border: 1px solid rgba(255,122,24,0.04);
+    color:#e9e9e9;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">FPV</div>
+    <div>
+      <h1>FPV Setup Interactive Table</h1>
+      <p class="lead">Click any cell (motor size, KV, weight, etc.) to highlight all matching rows. FPV-themed interface.</p>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="searchBox" title="Type to filter rows">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:0.7"><path d="M21 21l-4.35-4.35" stroke="white" stroke-width="1.4" stroke-linecap="round"></path><circle cx="11" cy="11" r="6" stroke="white" stroke-width="1.4" stroke-linecap="round"></circle></svg>
+      <input id="searchInput" placeholder="Search (e.g., 3S, 1103, 450-650, Tiny whoop)" />
+      <button id="clearSearch" class="btn" title="Clear search">Clear</button>
+    </div>
+
+    <button id="resetBtn" class="btn primary" title="Reset highlights">Reset Highlight</button>
+    <div style="flex:1"></div>
+  </div>
+
+  <div class="instructions">
+    <strong>Instructions:</strong> Click any cell to highlight rows containing that exact text fragment (substring matching). Click the same cell again to clear. Using the search box filters rows in-place — highlighting still works on the filtered subset.
+  </div>
+
+  <div class="tableWrap">
+    <table id="fpvTable" role="grid" aria-label="FPV setups">
+      <thead>
+        <tr>
+          <th>Prop Size</th>
+          <th>Class</th>
+          <th>Cell Count</th>
+          <th>Motor Size</th>
+          <th>Motor KV</th>
+          <th>LiPo Battery mAh</th>
+          <th>Dry Weight</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Full dataset rows start -->
+        <tr><td>31mm (1.2") Triblade</td><td>Tiny whoop 65mm</td><td>1S</td><td>0702, 0802</td><td>23000-30000</td><td>260, 300, 450</td><td>16-22g</td></tr>
+        <tr><td>31mm (1.2") Twoblade</td><td>Tiny whoop 65mm</td><td>1S</td><td>0702, 0802</td><td>30000+</td><td>300</td><td>16-22g</td></tr>
+
+        <tr><td>40mm (1.6") Triblade</td><td>Tiny whoop 75mm</td><td>1S</td><td>0802, 1002</td><td>20000-23000</td><td>450-550</td><td>20-30g</td></tr>
+        <tr><td>Tiny whoop 75mm</td><td></td><td>2S</td><td>0802, 1002, 1102</td><td>12000-14000</td><td>450-650</td><td>30-50g</td></tr>
+        <tr><td>Tiny whoop 75mm</td><td></td><td>3S</td><td>1102, 1103</td><td>8000-11000</td><td>300-650</td><td>40-70g</td></tr>
+
+        <tr><td>40mm (1.6") Twoblade</td><td>Tiny whoop 75mm</td><td>1S</td><td>0802, 1002</td><td>23000-25000</td><td>450-550</td><td>20-30g</td></tr>
+        <tr><td>Tiny whoop 75mm</td><td></td><td>2S</td><td>0802, 1002</td><td>14000+</td><td>450-650</td><td>30-50g</td></tr>
+
+        <tr><td>2" Triblade</td><td>Cinewhoop</td><td>2S</td><td>1003, 1103</td><td>11000-15000</td><td>450-650</td><td>70-90g</td></tr>
+        <tr><td>Cinewhoop</td><td></td><td>3S</td><td>1103, 1104, 1203, 1303</td><td>6000-7500</td><td>450-650</td><td>80-100g</td></tr>
+        <tr><td>Cinewhoop</td><td></td><td>4S</td><td>1303, 1304</td><td>5000-6000</td><td>450-720</td><td>120-140g</td></tr>
+
+        <tr><td>1.6" Triblade</td><td>Ultralight</td><td>1S</td><td>1002</td><td>21000-23000</td><td>450-650</td><td>30g</td></tr>
+
+        <tr><td>2" Triblade</td><td>Ultralight</td><td>1S</td><td>1002, 1003, 1102</td><td>20000-23000</td><td>450-650</td><td>30-40g</td></tr>
+        <tr><td>Ultralight</td><td></td><td>2S</td><td>1002, 1003, 1103</td><td>10000-14000</td><td>450-650</td><td>30-50g</td></tr>
+        <tr><td>Ultralight</td><td></td><td>3S</td><td>1103, 1105</td><td>6000-8000</td><td>300-450</td><td>60-100g</td></tr>
+        <tr><td>Ultralight</td><td></td><td>4S</td><td>1105, 1106</td><td>5000-6000</td><td>450-650</td><td>70-130g</td></tr>
+
+        <tr><td>2.5" Triblade</td><td>Ultralight</td><td>2S</td><td>1203, 1204, 1303</td><td>7500</td><td>450-650</td><td>55-70g</td></tr>
+        <tr><td>Ultralight</td><td></td><td>3S</td><td>1203, 1204, 1303</td><td>6000</td><td>450-650</td><td>120-140g</td></tr>
+        <tr><td>Ultralight</td><td></td><td>4S</td><td>1404</td><td>4500</td><td>450-850</td><td>140-180g</td></tr>
+        <tr><td>Cinewhoop</td><td></td><td>4S</td><td>1404</td><td>4500-5000</td><td>650-850</td><td>140-180g</td></tr>
+
+        <tr><td>2.5" Two-Blade</td><td>Ultralight</td><td>1S</td><td>1102, 1103</td><td>13000-15000</td><td>300-450</td><td>25-35g</td></tr>
+        <tr><td>Ultralight</td><td></td><td>2S</td><td>1203, 1204, 1303</td><td>7500-10000</td><td>450-550</td><td>40-60g</td></tr>
+        <tr><td>Ultralight</td><td></td><td>3S</td><td>1203, 1204, 1303</td><td>6000-8000</td><td>450-550</td><td>45-65g</td></tr>
+        <tr><td>Ultralight</td><td></td><td>4S</td><td>1303, 1404</td><td>4500-6000</td><td>450-650</td><td>55-90g</td></tr>
+
+        <tr><td>3" Triblade</td><td>Freestyle</td><td>2S</td><td>1303, 1404</td><td>4500-5500</td><td>550-650</td><td>70-100g</td></tr>
+        <tr><td>Freestyle</td><td></td><td>3S</td><td>1303, 1404, 1407</td><td>4000-5000</td><td>550-850</td><td>90-200g</td></tr>
+        <tr><td>Freestyle</td><td></td><td>4S</td><td>1404, 1407, 1506</td><td>3000-4200</td><td>450-850</td><td>140-260g</td></tr>
+        <tr><td>Freestyle</td><td></td><td>6S</td><td>1506, 1507</td><td>2700-3000</td><td>550-850</td><td>150-280g</td></tr>
+
+        <tr><td>3" Two-Blade</td><td>Long Range</td><td>1S</td><td>1103, 1202, 1203</td><td>10000-12000</td><td>Li-Ion 2500-3000mAh</td><td>60-80g</td></tr>
+
+        <tr><td>3" Two-Blade</td><td>Ultralight</td><td>1S</td><td>1202.5, 1203, 1303</td><td>11000-14000</td><td>450</td><td>30-50g</td></tr>
+        <tr><td>Ultralight</td><td></td><td>2S</td><td>1203, 1204, 1303</td><td>6000-8000</td><td>450</td><td>40-60g</td></tr>
+        <tr><td>Ultralight</td><td></td><td>3S</td><td>1203, 1204, 1303, 1304</td><td>4500-6500</td><td>300-450</td><td>55-75g</td></tr>
+        <tr><td>Ultralight</td><td></td><td>4S</td><td>1303, 1304, 1404</td><td>3500-5000</td><td>450-550</td><td>60-80g</td></tr>
+
+        <tr><td>3" Cinewhoop</td><td></td><td>4S</td><td>1404, 2004</td><td>3000-4000</td><td>850-1300</td><td>180-300g</td></tr>
+        <tr><td>Cinewhoop</td><td></td><td>6S</td><td>1404, 2004</td><td>2500-3000</td><td>850-1300</td><td>180-300g</td></tr>
+
+        <tr><td>3.5" Cinewhoop</td><td></td><td>4S</td><td>2004, 2006, 2106</td><td>2500-3500</td><td>1300-1500</td><td>250-350g</td></tr>
+        <tr><td>Cinewhoop</td><td></td><td>6S</td><td>2004, 2006, 2106</td><td>1800-2500</td><td>1000-1300</td><td>250-350g</td></tr>
+
+        <tr><td>3.5" Triblade</td><td>Freestyle</td><td>4S</td><td>1404, 1504, 1604, 2004</td><td>3500-4000</td><td>850-1000</td><td>150-200g</td></tr>
+        <tr><td>Freestyle</td><td></td><td>6S</td><td>1504, 1604, 2004, 2006</td><td>2500-3000</td><td>850-1000</td><td>150-200g</td></tr>
+
+        <tr><td>4" Triblade</td><td>Freestyle</td><td>4S</td><td>2004</td><td>2400-3000</td><td>850-1000</td><td>120-200g</td></tr>
+        <tr><td>Freestyle</td><td></td><td>6S</td><td>2004, 2106</td><td>1800-2500</td><td>650-850</td><td>120-180g</td></tr>
+
+        <tr><td>4" Two-Blade</td><td>Long Range</td><td>3S</td><td>1404, 1504, 1604</td><td>3000-4000</td><td>Li-Ion 2500-3000mAh</td><td>120-150g</td></tr>
+        <tr><td>Long Range</td><td></td><td>4S</td><td>1404, 1504, 1604</td><td>2500-3000</td><td>Li-Ion 2500-3000mAh</td><td>150-200g</td></tr>
+
+        <tr><td>5" Triblade</td><td>Freestyle</td><td>4S</td><td>2306, 2207, 2208, 2308</td><td>2300-2700</td><td>1300-1500</td><td>300-450g</td></tr>
+        <tr><td>Freestyle</td><td></td><td>6S</td><td>2306, 2207, 2208, 2308</td><td>1700-2100</td><td>1000-1300</td><td>300-450g</td></tr>
+        <tr><td>Freestyle</td><td></td><td>8S</td><td>2306, 2207, 2208, 2308</td><td>1500-1700</td><td>1000-1100</td><td>300-450g</td></tr>
+        <tr><td>Racing</td><td></td><td>4S</td><td>2306, 2207, 2208, 2308</td><td>2500-3000</td><td>1300-1500</td><td>250-300g</td></tr>
+        <tr><td>Racing</td><td></td><td>6S</td><td>2306, 2207, 2208, 2308</td><td>1900-2300</td><td>1000-1300</td><td>250-300g</td></tr>
+
+        <tr><td>5" Two-Blade</td><td>Ultralight</td><td>4S</td><td>2004, 2204, 2205</td><td>2300-3000</td><td>850-1000</td><td>150-250g</td></tr>
+        <tr><td>Ultralight</td><td></td><td>6S</td><td>2004, 2204, 2205</td><td>1600-2300</td><td>650-850</td><td>150-250g</td></tr>
+
+        <tr><td>6"</td><td>Freestyle</td><td>4S</td><td>2207, 2208, 2308, 2407</td><td>2100-2500</td><td>1300-1800</td><td>300-450g</td></tr>
+        <tr><td>Freestyle</td><td></td><td>6S</td><td>2207, 2208, 2308, 2407</td><td>1500-1900</td><td>1000-1500</td><td>300-450g</td></tr>
+
+        <tr><td>7"</td><td>Freestyle</td><td>6S</td><td>2806, 2807, 2808, 3106</td><td>1200-1400</td><td>2200-3000</td><td>400-500g</td></tr>
+        <tr><td>Long Range</td><td></td><td>4S</td><td>2806, 2807, 2808, 3106</td><td>1600-1900</td><td>Li-ion 2500-4000mAh</td><td>350-500g</td></tr>
+        <tr><td>Long Range</td><td></td><td>6S</td><td>2806, 2807, 2808, 3106</td><td>980-1300</td><td>Li-ion 2500-4000mAh</td><td>350-500g</td></tr>
+
+        <tr><td>8"</td><td>Long Range</td><td>6S</td><td>2808, 2810, 2814</td><td>900-1200</td><td>-</td><td>-</td></tr>
+
+        <tr><td>10"</td><td>Long Range</td><td>6S</td><td>2814, 3110, 3115, 3214</td><td>900</td><td>-</td><td>-</td></tr>
+        <tr><td>Long Range</td><td></td><td>12S</td><td>2814, 3110, 3115, 3214</td><td>450</td><td>-</td><td>-</td></tr>
+
+        <tr><td>13"</td><td>Long Range</td><td>12S</td><td>-</td><td>330-360</td><td>-</td><td>-</td></tr>
+
+        <tr><td>15"</td><td>Long Range</td><td>12S</td><td>-</td><td>250</td><td>-</td><td>-</td></tr>
+        <!-- Full dataset rows end -->
+      </tbody>
+    </table>
+  </div>
+
+  <div class="meta">
+    <div class="muted">Data source: original table provided (Oscar Liang reference)</div>
+    <div style="flex:1"></div>
+    <div class="muted">Single-filter highlighting • FPV theme</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const table = document.getElementById('fpvTable');
+  const tbody = table.querySelector('tbody');
+  const tds = tbody.querySelectorAll('td');
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  const searchInput = document.getElementById('searchInput');
+  const clearSearch = document.getElementById('clearSearch');
+  const resetBtn = document.getElementById('resetBtn');
+
+  let activeCell = null; // currently active clicked cell content (string)
+  let activeTdEl = null; // element for visual
+
+  // helper: reset all highlights/dim
+  function resetHighlights(){
+    rows.forEach(r => { r.classList.remove('highlight','dim'); });
+    if(activeTdEl){
+      activeTdEl.classList.remove('activeCell');
+    }
+    activeCell = null;
+    activeTdEl = null;
+  }
+
+  // helper: apply highlight for value on current visible rows
+  function applyHighlight(value, clickedTd){
+    // clear previous
+    resetHighlights();
+
+    const visibleRows = rows.filter(r => r.style.display !== 'none');
+
+    let matched = 0;
+    visibleRows.forEach(r => {
+      // case-insensitive substring match in the row text
+      const txt = r.textContent || '';
+      if(txt.toLowerCase().indexOf(value.toLowerCase()) !== -1){
+        r.classList.add('highlight');
+        matched++;
+      } else {
+        r.classList.add('dim');
+      }
+    });
+
+    if(matched === 0){
+      // nothing matched — revert everything
+      visibleRows.forEach(r => r.classList.remove('dim'));
+    } else {
+      // mark clicked cell visually
+      clickedTd.classList.add('activeCell');
+      activeCell = value;
+      activeTdEl = clickedTd;
+    }
+  }
+
+  // click behavior on cells (single filter mode)
+  tds.forEach(td => {
+    td.addEventListener('click', function(e){
+      e.stopPropagation();
+      const val = this.textContent.trim();
+      if(!val) return;
+
+      // If this same cell is clicked again -> reset
+      if(activeCell && activeCell.toLowerCase() === val.toLowerCase() && activeTdEl === this){
+        resetHighlights();
+        return;
+      }
+
+      // Otherwise apply new highlight
+      applyHighlight(val, this);
+    });
+
+    // also allow keyboard activation (accessibility)
+    td.tabIndex = 0;
+    td.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        this.click();
+      }
+    });
+  });
+
+  // clicking outside table resets
+  document.addEventListener('click', function(e){
+    // if click target is not inside table, reset highlights
+    if(!table.contains(e.target)){
+      resetHighlights();
+    }
+  });
+
+  // Reset button
+  resetBtn.addEventListener('click', function(){
+    resetHighlights();
+    searchInput.value = '';
+    filterRows('');
+  });
+
+  // Search filter: simple substring across row text
+  function filterRows(q){
+    const s = (q||'').trim().toLowerCase();
+    rows.forEach(r => {
+      if(!s) {
+        r.style.display = '';
+      } else {
+        r.style.display = (r.textContent.toLowerCase().indexOf(s) !== -1) ? '' : 'none';
+      }
+    });
+
+    // If active highlight is set, re-apply on filtered subset
+    if(activeCell){
+      // if active cell element is not visible, clear visual mark
+      if(activeTdEl && activeTdEl.offsetParent === null){
+        // clicked cell is hidden (filtered out) — keep activeCell but remove visual
+        if(activeTdEl) activeTdEl.classList.remove('activeCell');
+        activeTdEl = null;
+      }
+      // re-apply highlight across visible rows
+      if(activeCell) applyHighlight(activeCell, activeTdEl || document.createElement('td'));
+    }
+  }
+
+  // wired search input
+  let debounceTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      filterRows(this.value);
+    }, 120);
+  });
+
+  clearSearch.addEventListener('click', function(){
+    searchInput.value = '';
+    filterRows('');
+    searchInput.focus();
+  });
+
+  // Accessibility: allow reset with Escape
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') {
+      resetHighlights();
+      searchInput.value = '';
+      filterRows('');
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
